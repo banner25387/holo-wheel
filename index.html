@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轉盤 / ルーレット / Wheel</title>
+<style>
+  :root {
+    --panel: #1b1d2a; --panel2: #262938; --text: #f2f2f7; --muted: #9aa0b4;
+    --accent: #5ec8e5; --danger: #ef5350;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: "Noto Sans JP", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", sans-serif; color: var(--text); }
+  body { background: transparent; overflow: hidden; }
+  body.bg-green { background: #00ff00; }
+  body.bg-dark  { background: #11121a; }
+  button, select { font: inherit; color: inherit; background: var(--panel2); border: 1px solid #3a3e52; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:hover, select:hover { border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  button.primary { background: var(--accent); color: #0b1020; border-color: var(--accent); font-weight: 700; }
+  input[type=text], input[type=number] { font: inherit; color: var(--text); background: #11131c; border: 1px solid #3a3e52; border-radius: 8px; padding: 6px 10px; }
+  .hidden { display: none !important; }
+
+  /* ── 選人畫面 ── */
+  #select { position: absolute; inset: 0; background: var(--panel); display: flex; flex-direction: column; }
+  #select header { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid #2f3245; }
+  #select header h1 { font-size: 18px; margin: 0 12px 0 0; }
+  #count { color: var(--muted); margin-left: auto; }
+  #groups { flex: 1; overflow-y: auto; padding: 8px 16px; }
+  .group { margin: 6px 0 12px; }
+  .group-head { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+  .group-head .tw { width: 1em; }
+  .group-head button { padding: 1px 8px; font-size: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 2px solid #3a3e52; background: #15171f; cursor: pointer; user-select: none; font-size: 14px; }
+  .chip .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .chip.on { color: #0b1020; font-weight: 700; }
+  .chip .w { display: none; align-items: center; gap: 2px; margin-left: 4px; }
+  body.mode-draw .chip.on .w { display: inline-flex; }
+  .chip .w span { min-width: 1.4em; text-align: center; font-size: 12px; }
+  .chip .w b { display: inline-block; width: 18px; height: 18px; line-height: 16px; text-align: center; border-radius: 50%; background: rgba(0,0,0,.25); color: #fff; font-size: 13px; }
+  .chip .x { margin-left: 2px; color: var(--danger); font-weight: 700; }
+  #select footer { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border-top: 1px solid #2f3245; }
+  #select footer label { display: inline-flex; align-items: center; gap: 6px; }
+  #select footer .grow { flex: 1; }
+  .fan { color: var(--muted); font-size: 12px; }
+  .seg { display: inline-flex; border: 1px solid #3a3e52; border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; }
+  .seg button.sel { background: var(--accent); color: #0b1020; font-weight: 700; }
+
+  /* ── 彈出面板 ── */
+  .modal { position: absolute; inset: 40px; background: var(--panel); border: 1px solid #3a3e52; border-radius: 12px; display: flex; flex-direction: column; z-index: 20; }
+  .modal > header { display: flex; gap: 8px; align-items: center; padding: 12px 16px; border-bottom: 1px solid #2f3245; }
+  .modal > header h2 { margin: 0; font-size: 16px; flex: 1; }
+  .modal .body { flex: 1; overflow-y: auto; padding: 12px 16px; font-size: 14px; }
+  #logBody table { width: 100%; border-collapse: collapse; }
+  #logBody th, #logBody td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #2a2d3d; }
+  #logBody th { color: var(--muted); font-weight: 400; position: sticky; top: 0; background: var(--panel); }
+  #logBody tr.round-start td { border-top: 2px solid #3a3e52; }
+  #teamSetup .row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  #teamSetup .row > .lbl { width: 7em; color: var(--muted); }
+  #teamRows { display: grid; grid-template-columns: auto 8em 7em; gap: 6px 12px; align-items: center; margin: 4px 0 12px 7.6em; }
+  #teamRows .sw { width: 14px; height: 14px; border-radius: 4px; }
+  #teamRows input { width: 100%; }
+  #teamSum.bad { color: var(--danger); font-weight: 700; }
+  #teamSum.ok { color: #81c784; font-weight: 700; }
+  .modal > footer { display: flex; gap: 8px; justify-content: flex-end; padding: 12px 16px; border-top: 1px solid #2f3245; }
+  #obsPanel .item { margin-bottom: 18px; }
+  #obsPanel .item p { margin: 0 0 6px; }
+  #obsPanel .urlrow { display: flex; gap: 8px; }
+  #obsPanel .urlrow input { flex: 1; font-family: Consolas, monospace; font-size: 13px; }
+  #obsPanel .note { color: var(--muted); line-height: 1.6; }
+
+  /* ── 轉盤畫面 ── */
+  #wheel { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #wheelWrap { position: relative; }
+  #canvas { display: block; cursor: pointer; }
+  #pointer { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); width: 0; height: 0;
+    border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 34px solid #fff;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+  #current { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: rgba(20,22,32,.9); border-radius: 10px; padding: 6px 18px; font-size: 22px; font-weight: 700; white-space: nowrap; }
+  #current.empty { color: var(--muted); font-size: 16px; font-weight: 400; }
+  #controls { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 2; max-width: calc(100% - 260px); }
+  .side { position: absolute; top: 12px; max-height: calc(100% - 24px); overflow-y: auto; background: rgba(20,22,32,.85); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+  .side h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 400; }
+  #history { right: 12px; min-width: 160px; }
+  #history ol { margin: 0; padding-left: 1.6em; }
+  #teamsPanel { right: 12px; min-width: 200px; max-width: 26vw; }
+  #teamsPanel .team { margin-bottom: 10px; }
+  #teamsPanel .tname { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  #teamsPanel .badge { display: inline-block; min-width: 28px; text-align: center; border-radius: 6px; padding: 1px 8px; }
+  #teamsPanel .cap { color: var(--muted); font-weight: 400; font-size: 12px; }
+  #teamsPanel .tm { padding-left: 4px; margin-top: 2px; line-height: 1.5; }
+  #pickPanel { left: 12px; top: 60px; max-height: calc(100% - 72px); max-width: 24vw; }
+  #pickPanel .chips { flex-direction: column; align-items: flex-start; }
+  #pickPanel .chip.cur { outline: 3px solid #fff; }
+  #remain { position: absolute; left: 12px; bottom: 12px; background: rgba(20,22,32,.85); border-radius: 8px; padding: 4px 10px; font-size: 14px; }
+  #hint { position: absolute; right: 12px; bottom: 12px; color: var(--muted); font-size: 12px; background: rgba(20,22,32,.7); padding: 3px 8px; border-radius: 6px; }
+  body.clean #controls, body.clean #remain, body.clean #hint { display: none; }
+  body.clean.mode-draw #history { display: none; }
+  body.clean #pickPanel, body.view-display #pickPanel { top: 12px; max-height: calc(100% - 24px); }
+  body.view-display #controls, body.view-display #hint, body.view-display #select,
+  body.view-display .modal, body.view-display #toast { display: none !important; }
+  body.view-display #canvas, body.view-display #pickPanel .chip { cursor: default; }
+
+  #result { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 10; }
+  #result .card { background: rgba(15,16,24,.92); border: 4px solid var(--c, #fff); border-radius: 20px; padding: 28px 56px; text-align: center;
+    animation: pop .45s cubic-bezier(.2,1.6,.4,1); box-shadow: 0 0 60px var(--c, #fff); max-width: 80vw; }
+  #result .label { color: var(--muted); font-size: 20px; }
+  #result .name { font-size: clamp(36px, 7vw, 88px); font-weight: 900; color: var(--c, #fff); text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  #result .sub { color: var(--muted); font-size: 15px; margin-top: 6px; }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  #toast { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); background: rgba(239,83,80,.95); color: #fff; padding: 8px 18px; border-radius: 10px; z-index: 12; font-weight: 700; }
+</style>
+</head>
+<body class="bg-dark mode-draw">
+
+<!-- 選人畫面 -->
+<section id="select">
+  <header>
+    <h1 data-i18n="title"></h1>
+    <input type="text" id="search" data-i18n-ph="search">
+    <button id="allOn" data-i18n="allOn"></button>
+    <button id="allOff" data-i18n="allOff"></button>
+    <button id="openLog" data-i18n="openLog"></button>
+    <button id="openObs" data-i18n="obsBtn"></button>
+    <select class="langSel" aria-label="language"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select>
+    <span id="count"></span>
+  </header>
+  <div id="groups"></div>
+  <footer>
+    <input type="text" id="customName" data-i18n-ph="customPh">
+    <button id="customAdd" data-i18n="customAdd"></button>
+    <span class="fan" data-i18n="fan"></span>
+    <a id="dlLink" class="fan hidden" href="holo-wheel.zip" download data-i18n="download"></a>
+    <span class="grow"></span>
+    <span class="seg"><button id="modeDraw" data-i18n="modeDraw"></button><button id="modeTeam" data-i18n="modeTeam"></button></span>
+    <label id="removeWrap"><input type="checkbox" id="removeMode"> <span data-i18n="removeMode"></span></label>
+    <button class="primary" id="goWheel" data-i18n="goWheel"></button>
+  </footer>
+</section>
+
+<!-- 分隊設定 -->
+<section id="teamSetup" class="modal hidden">
+  <header><h2 data-i18n="teamSetup"></h2><button class="closeBtn" data-i18n="close"></button></header>
+  <div class="body">
+    <div class="row"><span class="lbl" data-i18n="people"></span><b id="teamPeople"></b></div>
+    <div class="row"><span class="lbl" data-i18n="teamsN"></span>
+      <button id="teamMinus">−</button><b id="teamN" style="min-width:2em;text-align:center"></b><button id="teamPlus">＋</button>
+    </div>
+    <div class="row"><span class="lbl" data-i18n="codes"></span>
+      <button id="codeABC">A B C D</button><button id="code123">1 2 3 4</button>
+      <span style="color:var(--muted)" data-i18n="codesHint"></span>
+    </div>
+    <div class="row"><span class="lbl" data-i18n="sizes"></span>
+      <button id="teamEven" data-i18n="even"></button>
+      <span><span data-i18n="sumLbl"></span> <span id="teamSum"></span></span>
+    </div>
+    <div id="teamRows"></div>
+  </div>
+  <footer><button class="primary" id="teamStart" data-i18n="teamStart"></button></footer>
+</section>
+
+<!-- OBS 設定 -->
+<section id="obsPanel" class="modal hidden">
+  <header><h2 data-i18n="obsBtn"></h2><button class="closeBtn" data-i18n="close"></button></header>
+  <div class="body">
+    <div class="item"><p data-i18n="obsDock"></p><div class="urlrow"><input type="text" id="urlControl" readonly><button data-copy="urlControl" data-i18n="copy"></button></div></div>
+    <div class="item"><p data-i18n="obsSource"></p><div class="urlrow"><input type="text" id="urlDisplay" readonly><button data-copy="urlDisplay" data-i18n="copy"></button></div></div>
+    <p class="note" data-i18n="obsNote"></p>
+  </div>
+</section>
+
+<!-- 轉盤畫面 -->
+<section id="wheel" class="hidden">
+  <div id="wheelWrap">
+    <canvas id="canvas"></canvas>
+    <div id="pointer"></div>
+  </div>
+  <div id="current" class="hidden"></div>
+  <div id="controls">
+    <button id="backSelect" data-i18n="back"></button>
+    <button id="resetPool" data-i18n="reset"></button>
+    <button id="bgToggle"></button>
+    <button id="muteToggle"></button>
+    <button id="openLog2" data-i18n="openLog"></button>
+    <select class="langSel" aria-label="language"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select>
+  </div>
+  <div id="history" class="side"><h3 data-i18n="historyTitle"></h3><ol id="historyList"></ol></div>
+  <div id="pickPanel" class="side hidden"><h3 id="pickTitle"></h3><div class="chips" id="pickList"></div></div>
+  <div id="teamsPanel" class="side hidden"></div>
+  <div id="remain"></div>
+  <div id="hint" data-i18n="hint"></div>
+</section>
+
+<div id="result" class="hidden"><div class="card"><div class="label"></div><div class="name"></div><div class="sub"></div></div></div>
+<div id="toast" class="hidden"></div>
+
+<!-- 紀錄面板 -->
+<section id="logPanel" class="modal hidden">
+  <header>
+    <h2 data-i18n="logTitle"></h2>
+    <button id="logExport" data-i18n="export"></button>
+    <button id="logClear" data-i18n="clearAll"></button>
+    <button class="closeBtn" data-i18n="close"></button>
+  </header>
+  <div class="body" id="logBody"></div>
+</section>
+
+<script src="members.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const LS = 'holoWheel.v1';
+  const LOG_LS = 'holoWheel.log.v1';
+  const SCENE_LS = 'holoWheel.scene.v1';
+  const TAU = Math.PI * 2;
+
+  // 檢視模式：all＝單頁全功能（預設）；control＝控制台（OBS 停駐窗）；display＝顯示頁（OBS 來源，只看不操作）
+  const params = new URLSearchParams(location.search);
+  const VIEW = ['control', 'display'].includes(params.get('view')) ? params.get('view') : 'all';
+  document.body.classList.add('view-' + VIEW);
+
+  // ── 多語系 ──
+  const I18N = {
+    zh: {
+      title: '轉盤', search: '🔍 搜尋成員', allOn: '全選', allOff: '清空', openLog: '📜 轉盤紀錄', count: '已選 {n} 人',
+      customPh: '自訂選項（非成員也可）', customAdd: '＋加入', modeDraw: '🎯 抽人', modeTeam: '👥 分隊', removeMode: '抽中後移除',
+      goWheel: '▶ 去轉盤', needTwo: '至少選 2 個', weightTitle: '權重（抽中機率倍數）', delCustom: '刪除自訂選項', groupCustom: '自訂',
+      teamSetup: '分隊設定', close: '✕ 關閉', people: '參加人數', teamsN: '隊數', codes: '代號', codesHint: '（也可以直接改下面的代號）',
+      sizes: '每隊人數', even: '平均分配', sumLbl: '合計', persons: '{n} 人', short: '（還差 {n} 人）', over: '（多了 {n} 人）',
+      dupe: '代號重複', emptyCode: '代號不可空白', twoTeams: '至少要有兩隊有名額', codePh: '代號', teamStart: '▶ 開始分隊',
+      back: '← 回選人', reset: '↺ 重置本輪', bg: '背景：{v}', bgtransparent: '透明', bggreen: '綠幕', bgdark: '深色',
+      sound: '🔊 音效', muted: '🔇 靜音', historyTitle: '本輪抽出順序', pickTitle: '待分隊（點一位再轉）', pickTitleView: '待分隊',
+      teamsTitle: '分隊結果', hint: '點轉盤／空白鍵＝轉　H＝隱藏按鈕　Esc＝回選人',
+      won: '抽中', nth: '第 {n} 抽', lastOne: '剩下最後一位：{name}', leftN: '剩 {n} 位', noRemove: '{n} 位（不移除模式）',
+      teamName: '{c} 隊', autoJoin: '只剩 {c} 有空位，剩下 {n} 位自動加入', teamDone: '分隊完成！', pendingN: '還有 {n} 位待分隊',
+      pickFirst: '先在左邊點一位成員', alreadyDone: '分隊已完成', nowTurn: '現在輪到：{name}', pickOne: '點左邊一位成員',
+      allDone: '（全部分完）', remainTeam: '待分隊 {n} 位', resetConfirm: '重置本輪？（轉盤紀錄會保留）',
+      logTitle: '轉盤紀錄（所有場次，永久保存於本瀏覽器）', export: '⬇ 匯出 CSV', clearAll: '清除全部',
+      clearConfirm: '確定清除全部轉盤紀錄？此動作無法復原，建議先匯出 CSV。', noLog: '還沒有紀錄。',
+      colTime: '時間', colRound: '場次', colRoundStart: '場次開始', colMode: '模式', colNo: '第幾抽', colName: '成員', colResult: '結果',
+      colPool: '當時人數', colWeight: '權重', colRemove: '抽中後移除', colWheel: '轉盤內容（選項:比重）', yes: '是', no: '否',
+      modedraw: '抽人', modeteam: '分隊', auto: '（自動）', fan: '非官方粉絲自製工具，與 COVER 無關', csvName: '轉盤紀錄',
+      obsBtn: '📺 OBS 設定', obsDock: '① 控制台：OBS 上方選單「停駐窗」→「自訂瀏覽器停駐窗」，貼上這個網址。主持人在這裡操作。',
+      obsSource: '② 顯示頁：OBS 新增「瀏覽器」來源，取消勾選「本機檔案」，貼上這個網址（寬 1920、高 1080）。觀眾只會看到轉盤。',
+      obsNote: '兩個網址要從同一個網站開（例如都用 GitHub Pages 網址）才會同步。顯示頁的背景跟著控制台的「背景」設定，直播時請設為「透明」。用下載版單機使用時，建議直接把這個頁面當瀏覽器來源，在 OBS 對來源按右鍵「互動」操作。',
+      copy: '複製', copied: '已複製', download: '⬇ 下載單機版',
+    },
+    ja: {
+      title: 'ルーレット', search: '🔍 メンバー検索', allOn: '全選択', allOff: 'クリア', openLog: '📜 履歴', count: '{n} 人選択中',
+      customPh: '自由入力（メンバー以外も可）', customAdd: '＋追加', modeDraw: '🎯 抽選', modeTeam: '👥 チーム分け', removeMode: '当選者を除外',
+      goWheel: '▶ ルーレットへ', needTwo: '2つ以上選んでください', weightTitle: '重み（当選確率の倍率）', delCustom: '削除', groupCustom: '自由入力',
+      teamSetup: 'チーム分け設定', close: '✕ 閉じる', people: '参加人数', teamsN: 'チーム数', codes: 'チーム名', codesHint: '（下で直接編集できます）',
+      sizes: '各チームの人数', even: '均等に配分', sumLbl: '合計', persons: '{n} 人', short: '（あと {n} 人）', over: '（{n} 人多い）',
+      dupe: 'チーム名が重複しています', emptyCode: 'チーム名が空です', twoTeams: '2チーム以上に枠が必要です', codePh: 'チーム名', teamStart: '▶ チーム分け開始',
+      back: '← 選択に戻る', reset: '↺ リセット', bg: '背景：{v}', bgtransparent: '透過', bggreen: 'グリーンバック', bgdark: 'ダーク',
+      sound: '🔊 効果音', muted: '🔇 ミュート', historyTitle: '今回の当選順', pickTitle: '未振り分け（1人選んで回す）', pickTitleView: '未振り分け',
+      teamsTitle: 'チーム結果', hint: 'クリック／スペース＝回す　H＝ボタン非表示　Esc＝戻る',
+      won: '当選', nth: '{n} 回目', lastOne: '残り1人：{name}', leftN: '残り {n} 人', noRemove: '{n} 人（除外なし）',
+      teamName: 'チーム{c}', autoJoin: '空きは {c} のみ。残り {n} 人は自動で加入', teamDone: 'チーム分け完了！', pendingN: '残り {n} 人',
+      pickFirst: '先に左のメンバーを選んでください', alreadyDone: 'チーム分けは完了しています', nowTurn: '現在：{name}', pickOne: '左のメンバーを選んでください',
+      allDone: '（全員振り分け済み）', remainTeam: '未振り分け {n} 人', resetConfirm: 'リセットしますか？（履歴は残ります）',
+      logTitle: '履歴（全セッション・このブラウザに保存）', export: '⬇ CSV出力', clearAll: '全削除',
+      clearConfirm: '履歴をすべて削除しますか？元に戻せません。先にCSV出力をおすすめします。', noLog: '履歴はまだありません。',
+      colTime: '日時', colRound: '回', colRoundStart: '開始日時', colMode: 'モード', colNo: '何回目', colName: 'メンバー', colResult: '結果',
+      colPool: '当時の人数', colWeight: '重み', colRemove: '当選者を除外', colWheel: 'ルーレット内容（項目:比率）', yes: 'はい', no: 'いいえ',
+      modedraw: '抽選', modeteam: 'チーム分け', auto: '（自動）', fan: '非公式ファンメイドツール（カバー株式会社とは無関係です）', csvName: 'ルーレット履歴',
+      obsBtn: '📺 OBS設定', obsDock: '① 操作パネル：OBSのメニュー「ドック」→「カスタムブラウザドック」にこのURLを入力。配信者はここで操作します。',
+      obsSource: '② 表示用：OBSで「ブラウザ」ソースを追加し、「ローカルファイル」のチェックを外してこのURLを入力（幅1920・高さ1080）。視聴者にはルーレットだけが見えます。',
+      obsNote: '2つのURLは同じサイト（例：GitHub PagesのURL）から開くと同期します。表示用の背景は操作パネルの「背景」設定に従うので、配信時は「透過」にしてください。ダウンロード版をオフラインで使う場合は、このページをそのままブラウザソースにして、OBSでソースを右クリック→「対話」で操作するのがおすすめです。',
+      copy: 'コピー', copied: 'コピーしました', download: '⬇ オフライン版をダウンロード',
+    },
+    en: {
+      title: 'Wheel', search: '🔍 Search members', allOn: 'Select all', allOff: 'Clear', openLog: '📜 History', count: '{n} selected',
+      customPh: 'Custom option (anything)', customAdd: '+ Add', modeDraw: '🎯 Draw', modeTeam: '👥 Teams', removeMode: 'Remove winner',
+      goWheel: '▶ To wheel', needTwo: 'Select at least 2', weightTitle: 'Weight (odds multiplier)', delCustom: 'Remove', groupCustom: 'Custom',
+      teamSetup: 'Team setup', close: '✕ Close', people: 'Players', teamsN: 'Teams', codes: 'Labels', codesHint: '(you can edit them below)',
+      sizes: 'Team sizes', even: 'Split evenly', sumLbl: 'Total', persons: '{n}', short: ' ({n} short)', over: ' ({n} over)',
+      dupe: 'Duplicate labels', emptyCode: 'Empty label', twoTeams: 'At least 2 teams need slots', codePh: 'Label', teamStart: '▶ Start',
+      back: '← Back', reset: '↺ Reset round', bg: 'BG: {v}', bgtransparent: 'Transparent', bggreen: 'Green', bgdark: 'Dark',
+      sound: '🔊 Sound', muted: '🔇 Muted', historyTitle: 'Draw order', pickTitle: 'Unassigned (pick one, then spin)', pickTitleView: 'Unassigned',
+      teamsTitle: 'Teams', hint: 'Click/Space = spin   H = hide buttons   Esc = back',
+      won: 'Winner', nth: 'Draw #{n}', lastOne: 'Last one left: {name}', leftN: '{n} left', noRemove: '{n} (no removal)',
+      teamName: 'Team {c}', autoJoin: 'Only {c} has slots left: {n} auto-assigned', teamDone: 'Teams complete!', pendingN: '{n} left to assign',
+      pickFirst: 'Pick a member on the left first', alreadyDone: 'Teams are already complete', nowTurn: 'Now: {name}', pickOne: 'Pick a member on the left',
+      allDone: '(all assigned)', remainTeam: '{n} unassigned', resetConfirm: 'Reset this round? (History is kept)',
+      logTitle: 'History (all rounds, saved in this browser)', export: '⬇ Export CSV', clearAll: 'Clear all',
+      clearConfirm: 'Delete all history? This cannot be undone. Export CSV first.', noLog: 'No history yet.',
+      colTime: 'Time', colRound: 'Round', colRoundStart: 'Round started', colMode: 'Mode', colNo: '#', colName: 'Member', colResult: 'Result',
+      colPool: 'Pool size', colWeight: 'Weight', colRemove: 'Remove winner', colWheel: 'Wheel (option:share)', yes: 'yes', no: 'no',
+      modedraw: 'Draw', modeteam: 'Teams', auto: ' (auto)', fan: 'Unofficial fan-made tool, not affiliated with COVER Corporation', csvName: 'wheel-history',
+      obsBtn: '📺 OBS setup', obsDock: '① Control panel: in OBS, Docks → Custom Browser Docks, paste this URL. The host operates here.',
+      obsSource: '② Display: add a Browser source in OBS, uncheck "Local file", paste this URL (width 1920, height 1080). Viewers see only the wheel.',
+      obsNote: 'Both URLs must be opened from the same site (e.g. the GitHub Pages URL) to stay in sync. The display follows the panel\'s background setting; use Transparent while streaming. For the offline download, simply use this page as a Browser source and operate it via right-click → Interact in OBS.',
+      copy: 'Copy', copied: 'Copied', download: '⬇ Download offline version',
+    },
+  };
+  const detectLang = () => { const l = (navigator.language || '').toLowerCase(); return l.startsWith('ja') ? 'ja' : l.startsWith('zh') ? 'zh' : 'en'; };
+  let LANG = 'zh';
+  const t = (k, v = {}) => (I18N[LANG][k] ?? I18N.zh[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+
+  // ── 資料 ──
+  const MEMBERS = [];          // {id, name, en, color, group, groupEn}；同名在多組 → 同 id，勾選同步
+  (window.HOLO_MEMBERS || []).forEach(g => g.members.forEach(m => {
+    const [name, en, color] = m.length >= 3 ? m : [m[0], m[0], m[1]];
+    MEMBERS.push({ id: 'm:' + name, name, en, color, group: g.group, groupEn: g.en || g.group });
+  }));
+
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const state = Object.assign({
+    mode: 'draw', selected: {}, custom: [], removeMode: true, collapsed: {},
+    pool: null, poolBase: null, history: [], roundId: null,
+    teamCfg: { codes: ['A', 'B'], sizes: [0, 0] }, team: null,
+    bg: 'dark', mute: false, lang: null,
+  }, VIEW === 'display' ? {} : load(LS, {}));
+  let log = load(LOG_LS, []);
+  const save = () => { if (VIEW !== 'display') localStorage.setItem(LS, JSON.stringify(state)); };
+  const saveLog = () => localStorage.setItem(LOG_LS, JSON.stringify(log));
+
+  const CUSTOM_COLORS = ['#90caf9', '#a5d6a7', '#ffcc80', '#ce93d8', '#80cbc4', '#ef9a9a', '#fff59d', '#b0bec5'];
+  const TEAM_COLORS = ['#e53935', '#1e88e5', '#43a047', '#fdd835', '#8e24aa', '#fb8c00', '#00acc1', '#d81b60', '#6d4c41', '#546e7a'];
+  const allItems = () => MEMBERS.concat(state.custom.map(c => ({ ...c, en: c.name, group: '__custom' })));
+  const byId = id => allItems().find(x => x.id === id);
+  const dn = m => m ? (LANG === 'en' ? (m.en || m.name) : m.name) : '';
+  const nameOf = id => dn(byId(id));
+  const weightOf = id => state.selected[id] || 1;
+  const selectedIds = () => Object.keys(state.selected).filter(id => byId(id));
+  const teamName = c => (/^\d+$/.test(c) || c.length <= 2) ? t('teamName', { c }) : c;
+
+  function applyStaticText() {
+    document.documentElement.lang = { zh: 'zh-Hant', ja: 'ja', en: 'en' }[LANG];
+    document.title = t('title');
+    $$('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+    $$('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+    $$('.langSel').forEach(s => s.value = LANG);
+    $('#bgToggle').textContent = t('bg', { v: t('bg' + state.bg) });
+    $('#muteToggle').textContent = state.mute ? t('muted') : t('sound');
+  }
+  function setLang(l, persist) {
+    LANG = I18N[l] ? l : 'zh';
+    if (persist) { state.lang = LANG; save(); }
+    applyStaticText();
+  }
+
+  // ── 選人畫面 ──
+  function renderSelect() {
+    const q = $('#search').value.trim().toLowerCase();
+    const root = $('#groups');
+    root.textContent = '';
+    const groups = new Map();
+    allItems().forEach(m => { if (!groups.has(m.group)) groups.set(m.group, { label: m.group === '__custom' ? t('groupCustom') : (LANG === 'en' ? m.groupEn : m.group), list: [] }); groups.get(m.group).list.push(m); });
+    groups.forEach(({ label, list }, gkey) => {
+      const shown = q ? list.filter(m => m.name.toLowerCase().includes(q) || (m.en || '').toLowerCase().includes(q)) : list;
+      if (!shown.length) return;
+      const g = document.createElement('div'); g.className = 'group';
+      const head = document.createElement('div'); head.className = 'group-head';
+      const collapsed = !q && state.collapsed[gkey];
+      const tw = document.createElement('span'); tw.className = 'tw'; tw.textContent = collapsed ? '▶' : '▼';
+      const title = document.createElement('span');
+      title.textContent = `${label}（${list.filter(m => state.selected[m.id]).length}/${list.length}）`;
+      const bAll = document.createElement('button'); bAll.textContent = t('allOn');
+      const bNone = document.createElement('button'); bNone.textContent = t('allOff');
+      bAll.onclick = e => { e.stopPropagation(); list.forEach(m => state.selected[m.id] ||= 1); save(); renderSelect(); };
+      bNone.onclick = e => { e.stopPropagation(); list.forEach(m => delete state.selected[m.id]); save(); renderSelect(); };
+      head.append(tw, title, bAll, bNone);
+      head.onclick = () => { state.collapsed[gkey] = !state.collapsed[gkey]; save(); renderSelect(); };
+      g.append(head);
+      if (!collapsed) {
+        const chips = document.createElement('div'); chips.className = 'chips';
+        shown.forEach(m => chips.append(makeChip(m)));
+        g.append(chips);
+      }
+      root.append(g);
+    });
+    $('#count').textContent = t('count', { n: selectedIds().length });
+    $('#removeMode').checked = state.removeMode;
+    applyMode();
+  }
+
+  function makeChip(m) {
+    const on = !!state.selected[m.id];
+    const c = document.createElement('span');
+    c.className = 'chip' + (on ? ' on' : '');
+    if (on) { c.style.background = m.color; c.style.borderColor = m.color; c.style.color = textColor(m.color); }
+    const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = on ? textColor(m.color) : m.color;
+    const name = document.createElement('span'); name.textContent = dn(m);
+    c.append(dot, name);
+    const w = document.createElement('span'); w.className = 'w'; w.title = t('weightTitle');
+    const minus = document.createElement('b'); minus.textContent = '−';
+    const val = document.createElement('span'); val.textContent = '×' + weightOf(m.id);
+    const plus = document.createElement('b'); plus.textContent = '+';
+    minus.onclick = e => { e.stopPropagation(); state.selected[m.id] = Math.max(1, weightOf(m.id) - 1); save(); renderSelect(); };
+    plus.onclick = e => { e.stopPropagation(); state.selected[m.id] = Math.min(20, weightOf(m.id) + 1); save(); renderSelect(); };
+    w.append(minus, val, plus);
+    c.append(w);
+    if (m.id.startsWith('c:')) {
+      const x = document.createElement('span'); x.className = 'x'; x.textContent = '×'; x.title = t('delCustom');
+      x.onclick = e => { e.stopPropagation(); state.custom = state.custom.filter(k => k.id !== m.id); delete state.selected[m.id]; save(); renderSelect(); };
+      c.append(x);
+    }
+    c.onclick = () => { if (state.selected[m.id]) delete state.selected[m.id]; else state.selected[m.id] = 1; save(); renderSelect(); };
+    return c;
+  }
+
+  function applyMode() {
+    document.body.classList.toggle('mode-draw', state.mode === 'draw');
+    document.body.classList.toggle('mode-team', state.mode === 'team');
+    $('#modeDraw').classList.toggle('sel', state.mode === 'draw');
+    $('#modeTeam').classList.toggle('sel', state.mode === 'team');
+    $('#removeWrap').classList.toggle('hidden', state.mode !== 'draw');
+  }
+  $('#modeDraw').onclick = () => { state.mode = 'draw'; save(); renderSelect(); };
+  $('#modeTeam').onclick = () => { state.mode = 'team'; save(); renderSelect(); };
+  $('#search').oninput = renderSelect;
+  $('#allOn').onclick = () => { allItems().forEach(m => state.selected[m.id] ||= 1); save(); renderSelect(); };
+  $('#allOff').onclick = () => { state.selected = {}; save(); renderSelect(); };
+  $('#removeMode').onchange = e => { state.removeMode = e.target.checked; save(); };
+  const addCustom = () => {
+    const name = $('#customName').value.trim();
+    if (!name) return;
+    const id = 'c:' + name;
+    if (!state.custom.some(c => c.id === id)) state.custom.push({ id, name, color: CUSTOM_COLORS[state.custom.length % CUSTOM_COLORS.length] });
+    state.selected[id] = state.selected[id] || 1;
+    $('#customName').value = '';
+    save(); renderSelect();
+  };
+  $('#customAdd').onclick = addCustom;
+  $('#customName').onkeydown = e => { if (e.key === 'Enter') addCustom(); };
+  const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+
+  $('#goWheel').onclick = () => {
+    const ids = selectedIds();
+    if (ids.length < 2) { alert(t('needTwo')); return; }
+    if (state.mode === 'draw') {
+      if (!(state.pool && state.roundId && sameSet(ids, state.poolBase || []))) newRound(ids);
+      showWheel();
+    } else openTeamSetup();
+  };
+  function newRound(ids) {
+    state.pool = ids.slice(); state.poolBase = ids.slice();
+    state.history = []; state.roundId = new Date().toISOString();
+    save();
+  }
+
+  // ── 分隊設定 ──
+  const cfg = () => state.teamCfg;
+  function openTeamSetup() {
+    const n = selectedIds().length;
+    if (!cfg().codes.length) cfg().codes = ['A', 'B'];
+    if (cfg().sizes.reduce((s, x) => s + x, 0) !== n) evenSizes();
+    renderTeamSetup();
+    $('#teamSetup').classList.remove('hidden');
+  }
+  function evenSizes() {
+    const n = selectedIds().length, k = cfg().codes.length;
+    cfg().sizes = cfg().codes.map((_, i) => Math.floor(n / k) + (i < n % k ? 1 : 0));
+  }
+  const codeFor = (style, i) => style === '123' ? String(i + 1) : String.fromCharCode(65 + i);
+  const codeStyle = () => cfg().codes.every((c, i) => c === String(i + 1)) ? '123' : 'ABC';
+  function setTeamCount(k) {
+    k = Math.max(2, Math.min(10, k));
+    const style = codeStyle();
+    while (cfg().codes.length < k) cfg().codes.push(codeFor(style, cfg().codes.length));
+    cfg().codes.length = k;
+    evenSizes(); save(); renderTeamSetup();
+  }
+  function renderTeamSetup() {
+    $('#teamPeople').textContent = t('persons', { n: selectedIds().length });
+    $('#teamN').textContent = cfg().codes.length;
+    const rows = $('#teamRows'); rows.textContent = '';
+    cfg().codes.forEach((code, i) => {
+      const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = TEAM_COLORS[i % TEAM_COLORS.length];
+      const ci = document.createElement('input'); ci.type = 'text'; ci.value = code; ci.placeholder = t('codePh');
+      ci.oninput = () => { cfg().codes[i] = ci.value.trim(); save(); checkTeam(); };
+      const si = document.createElement('input'); si.type = 'number'; si.min = 0; si.value = cfg().sizes[i] ?? 0;
+      si.oninput = () => { cfg().sizes[i] = Math.max(0, parseInt(si.value) || 0); save(); checkTeam(); };
+      const w = document.createElement('span'); w.append(si); w.style.display = 'flex'; w.style.gap = '4px'; w.style.alignItems = 'center';
+      rows.append(sw, ci, w);
+    });
+    checkTeam();
+  }
+  function checkTeam() {
+    const n = selectedIds().length, sum = cfg().sizes.reduce((s, x) => s + x, 0), codes = cfg().codes;
+    const dupe = new Set(codes).size !== codes.length, empty = codes.some(c => !c), two = cfg().sizes.filter(x => x > 0).length >= 2;
+    let msg = `${sum} / ${t('persons', { n })}`;
+    if (sum < n) msg += t('short', { n: n - sum }); else if (sum > n) msg += t('over', { n: sum - n });
+    if (dupe) msg += '　' + t('dupe'); if (empty) msg += '　' + t('emptyCode'); if (sum === n && !two) msg += '　' + t('twoTeams');
+    const ok = sum === n && !dupe && !empty && two;
+    $('#teamSum').textContent = msg; $('#teamSum').className = ok ? 'ok' : 'bad';
+    $('#teamStart').disabled = !ok;
+  }
+  $('#teamMinus').onclick = () => setTeamCount(cfg().codes.length - 1);
+  $('#teamPlus').onclick = () => setTeamCount(cfg().codes.length + 1);
+  $('#codeABC').onclick = () => { cfg().codes = cfg().codes.map((_, i) => codeFor('ABC', i)); save(); renderTeamSetup(); };
+  $('#code123').onclick = () => { cfg().codes = cfg().codes.map((_, i) => codeFor('123', i)); save(); renderTeamSetup(); };
+  $('#teamEven').onclick = () => { evenSizes(); save(); renderTeamSetup(); };
+  $('#teamStart').onclick = () => {
+    const ids = selectedIds(), T = state.team;
+    const same = T && sameSet(ids, T.ids) && T.codes.join('\u0001') === cfg().codes.join('\u0001') && T.sizes.join() === cfg().sizes.join();
+    if (!same || teamDone()) newTeamRound(ids);
+    $('#teamSetup').classList.add('hidden');
+    showWheel();
+  };
+  function newTeamRound(ids) {
+    state.team = { roundId: new Date().toISOString(), ids: ids.slice(), codes: cfg().codes.slice(), sizes: cfg().sizes.slice(),
+      assign: {}, order: [], current: null, slots: null };
+    ensureSlots(); save();
+  }
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  // 名額格：[teamIdx, …] 隨機排列；只在開局（或舊存檔缺此欄）時產生；轉中哪格就移除哪格
+  function ensureSlots() {
+    const T = state.team;
+    if (!T.slots) { T.slots = shuffle(T.codes.flatMap((_, i) => Array(Math.max(0, teamLeft(i))).fill(i))); save(); }
+    return T.slots;
+  }
+  const teamLeft = i => state.team.sizes[i] - Object.values(state.team.assign).filter(x => x === i).length;
+  const unassigned = () => state.team.ids.filter(id => !(id in state.team.assign));
+  const teamDone = () => !state.team || unassigned().length === 0;
+  const teamColor = i => TEAM_COLORS[i % TEAM_COLORS.length];
+
+  // ── 轉盤邏輯（控制端） ──
+  let rot = 0, spinning = false;
+  const ui = { screen: 'select', spin: null, result: null };
+
+  function wheelItems() {
+    let base;
+    if (state.mode === 'team' && state.team) {
+      base = ensureSlots().map((ti, si) => ({ key: ti, slot: si, label: state.team.codes[ti], color: teamColor(ti), w: 1 }));
+    } else {
+      base = (state.pool || []).filter(id => byId(id)).map(id => { const m = byId(id); return { key: id, label: dn(m), color: m.color, w: weightOf(id) }; });
+    }
+    if (base.length === 2) {
+      // 只剩兩格：自動切成交錯多格（A/B/A/B…），各自總佔比不變
+      const REP = 6, segs = [];
+      for (let r = 0; r < REP; r++) base.forEach(b => segs.push({ ...b, w: b.w / REP }));
+      return segs;
+    }
+    return base;
+  }
+  function layout() {
+    const segs = wheelItems();
+    const total = segs.reduce((s, x) => s + x.w, 0) || 1;
+    let a = 0;
+    return segs.map(s => { const span = s.w / total * TAU; const r = { ...s, start: a, end: a + span }; a += span; return r; });
+  }
+
+  function spin() {
+    if (VIEW === 'display' || spinning || ui.result) return;
+    if (state.mode === 'team') {
+      if (teamDone()) { toast(t('alreadyDone')); return; }
+      if (!state.team.current) { toast(t('pickFirst')); return; }
+    }
+    const segs = layout();
+    const keys = [...new Map(segs.map(s => [s.key, s])).values()];
+    if (keys.length < 2) return;
+    const share = k => k.w * segs.filter(y => y.key === k.key).length;
+    // 先依權重決定結果，再讓轉盤停在該格
+    let r = Math.random() * keys.reduce((s, k) => s + share(k), 0), winner = keys[keys.length - 1].key;
+    for (const k of keys) { r -= share(k); if (r < 0) { winner = k.key; break; } }
+    const cands = segs.filter(s => s.key === winner);
+    const seg = cands[Math.floor(Math.random() * cands.length)];
+    const target = seg.start + (seg.end - seg.start) * (0.15 + 0.7 * Math.random());
+    // 只朝順時針轉；最高轉速每秒 1.5 圈，避免 OBS 30fps 擷取時的「車輪倒轉」錯覺。easeOutCubic 起始速度＝3×距離÷時間
+    const delta = (((-target - rot) % TAU) + TAU) % TAU + TAU * (3 + Math.floor(Math.random() * 2));
+    const dur = Math.max(5000, 3 * delta / (1.5 * TAU) * 1000);
+    const wheelDesc = keys.map(k => `${k.label}:${+share(k).toFixed(2)}`).join(' ');
+    ui.spin = { id: Date.now() + Math.random(), from: rot, delta, dur, startAt: Date.now() };
+    spinning = true;
+    publish();
+    setTimeout(() => {
+      rot = (ui.spin.from + ui.spin.delta) % TAU;
+      ui.spin = null; spinning = false;
+      state.mode === 'team' ? finishTeam(winner, wheelDesc, seg.slot) : finishDraw(winner, keys.length, wheelDesc);
+      publish();
+    }, dur + 30);
+  }
+
+  function finishDraw(winnerId, poolSize, wheelDesc) {
+    const m = byId(winnerId);
+    state.history.push(winnerId);
+    log.push({ t: new Date().toISOString(), mode: 'draw', round: state.roundId, no: state.history.length,
+      name: dn(m), result: t('won'), poolSize, weight: weightOf(winnerId), removeMode: state.removeMode, wheel: wheelDesc });
+    saveLog();
+    let sub = t('nth', { n: state.history.length });
+    if (state.removeMode) {
+      state.pool = state.pool.filter(id => id !== winnerId);
+      sub += '　' + (state.pool.length === 1 ? t('lastOne', { name: nameOf(state.pool[0]) }) : t('leftN', { n: state.pool.length }));
+    }
+    save();
+    ui.result = { label: t('won'), name: dn(m), color: m.color, sub };
+  }
+
+  function finishTeam(teamIdx, wheelDesc, slot) {
+    const T = state.team, id = T.current;
+    T.slots.splice(slot, 1);
+    const assignOne = (mid, ti, auto) => {
+      T.assign[mid] = ti; T.order.push(mid);
+      log.push({ t: new Date().toISOString(), mode: 'team', round: T.roundId, no: T.order.length,
+        name: nameOf(mid), result: T.codes[ti] + (auto ? t('auto') : ''), poolSize: T.ids.length, weight: '', wheel: auto ? '' : wheelDesc });
+    };
+    assignOne(id, teamIdx, false);
+    T.current = null;
+    let sub;
+    const open = T.codes.map((_, i) => i).filter(i => teamLeft(i) > 0);
+    const rest = unassigned();
+    if (open.length === 1 && rest.length) {
+      rest.forEach(mid => assignOne(mid, open[0], true));
+      T.slots = [];
+      sub = t('autoJoin', { c: teamName(T.codes[open[0]]), n: rest.length });
+    } else sub = rest.length ? t('pendingN', { n: rest.length }) : t('teamDone');
+    saveLog(); save();
+    ui.result = { label: nameOf(id) + ' →', name: teamName(T.codes[teamIdx]), color: teamColor(teamIdx), sub };
+  }
+
+  // ── 場景：控制端產生、所有畫面依它渲染（顯示頁只收場景） ──
+  let seq = 0, scene = null;
+  function buildScene() {
+    const sc = { seq: ++seq, lang: LANG, screen: ui.screen, mode: state.mode, bg: state.bg, mute: state.mute, rot,
+      spin: ui.spin, result: ui.result, segs: [], side: null };
+    if (ui.screen !== 'wheel') return sc;
+    sc.segs = layout().map(s => ({ label: s.label, color: s.color, start: s.start, end: s.end }));
+    if (state.mode === 'team' && state.team) {
+      const T = state.team;
+      sc.side = { kind: 'team',
+        pick: unassigned().filter(id => byId(id)).map(id => { const m = byId(id); return { id, name: dn(m), color: m.color, cur: T.current === id }; }),
+        teams: T.codes.map((code, i) => ({ code, color: teamColor(i), cap: `${T.sizes[i] - teamLeft(i)} / ${T.sizes[i]}`,
+          members: T.order.filter(id => T.assign[id] === i).map(nameOf).join('、') || '—' })),
+        current: T.current ? { text: t('nowTurn', { name: nameOf(T.current) }), empty: false } : { text: teamDone() ? t('teamDone') : t('pickOne'), empty: true },
+        remain: t('remainTeam', { n: unassigned().length }) };
+    } else {
+      const n = (state.pool || []).length;
+      sc.side = { kind: 'draw', history: state.history.map(x => byId(x) ? nameOf(x) : x),
+        remain: state.removeMode ? t('leftN', { n }) : t('noRemove', { n }) };
+    }
+    return sc;
+  }
+  let bc = null;
+  try { bc = new BroadcastChannel('holoWheel.sync'); } catch {}
+  function publish() {
+    const sc = buildScene();
+    render(sc);
+    if (VIEW === 'display') return;
+    try { localStorage.setItem(SCENE_LS, JSON.stringify(sc)); } catch {}
+    try { bc && bc.postMessage(sc); } catch {}
+  }
+
+  // ── 渲染 ──
+  const canvas = $('#canvas'), ctx = canvas.getContext('2d');
+  let size = 600, sizedFor = 0, animId = null, lastResultKey = null;
+
+  function render(sc) {
+    scene = sc;
+    if (VIEW === 'display' && sc.lang !== LANG) setLang(sc.lang, false);
+    const onWheel = sc.screen === 'wheel';
+    if (VIEW !== 'display') $('#select').classList.toggle('hidden', onWheel);
+    $('#wheel').classList.toggle('hidden', !onWheel);
+    applyBg(onWheel || VIEW === 'display' ? sc.bg : 'dark');
+    document.body.classList.toggle('mode-draw', sc.mode === 'draw');
+    document.body.classList.toggle('mode-team', sc.mode === 'team');
+    if (onWheel) renderSide(sc);
+    // 結果卡
+    const r = $('#result');
+    if (sc.result && onWheel) {
+      r.querySelector('.card').style.setProperty('--c', sc.result.color);
+      r.querySelector('.label').textContent = sc.result.label;
+      r.querySelector('.name').textContent = sc.result.name;
+      r.querySelector('.sub').textContent = sc.result.sub;
+      r.classList.remove('hidden');
+      const key = sc.result.label + sc.result.name + sc.result.sub;
+      if (key !== lastResultKey) { lastResultKey = key; fanfare(); }
+    } else { r.classList.add('hidden'); lastResultKey = null; }
+    if (!onWheel) return;
+    resize();
+    if (sc.spin) { if (animId !== sc.spin.id) runSpin(sc.spin); }
+    else { animId = null; rot = sc.rot; draw(); }
+  }
+
+  function renderSide(sc) {
+    const s = sc.side || {};
+    const team = s.kind === 'team';
+    $('#history').classList.toggle('hidden', team);
+    $('#pickPanel').classList.toggle('hidden', !team);
+    $('#teamsPanel').classList.toggle('hidden', !team);
+    $('#current').classList.toggle('hidden', !team);
+    $('#remain').textContent = s.remain || '';
+    if (!team) {
+      const ol = $('#historyList'); ol.textContent = '';
+      (s.history || []).forEach(n => { const li = document.createElement('li'); li.textContent = n; ol.append(li); });
+      return;
+    }
+    $('#pickTitle').textContent = VIEW === 'display' ? t('pickTitleView') : t('pickTitle');
+    const pl = $('#pickList'); pl.textContent = '';
+    s.pick.forEach(p => {
+      const c = document.createElement('span');
+      c.className = 'chip on' + (p.cur ? ' cur' : '');
+      c.style.background = p.color; c.style.borderColor = p.color; c.style.color = textColor(p.color);
+      c.textContent = p.name;
+      if (VIEW !== 'display') c.onclick = () => { if (spinning || ui.result) return; state.team.current = state.team.current === p.id ? null : p.id; save(); publish(); };
+      pl.append(c);
+    });
+    if (!s.pick.length) pl.textContent = t('allDone');
+    const tp = $('#teamsPanel'); tp.textContent = '';
+    const h = document.createElement('h3'); h.textContent = t('teamsTitle'); tp.append(h);
+    s.teams.forEach(tm => {
+      const d = document.createElement('div'); d.className = 'team';
+      const nm = document.createElement('div'); nm.className = 'tname';
+      const b = document.createElement('span'); b.className = 'badge'; b.textContent = tm.code;
+      b.style.background = tm.color; b.style.color = textColor(tm.color);
+      const cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = tm.cap;
+      nm.append(b, cap);
+      const ms = document.createElement('div'); ms.className = 'tm'; ms.textContent = tm.members;
+      d.append(nm, ms); tp.append(d);
+    });
+    const cur = $('#current');
+    cur.textContent = s.current.text; cur.classList.toggle('empty', s.current.empty);
+  }
+
+  function resize() {
+    const want = Math.floor(Math.min(innerWidth, innerHeight) * (scene && scene.mode === 'team' ? 0.78 : 0.86));
+    if (want === sizedFor) return;
+    size = sizedFor = want;
+    const dpr = devicePixelRatio || 1;
+    canvas.width = size * dpr; canvas.height = size * dpr;
+    canvas.style.width = canvas.style.height = size + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function draw() {
+    const segs = scene ? scene.segs : [];
+    const R = size / 2 - 6, cx = size / 2, cy = size / 2;
+    ctx.clearRect(0, 0, size, size);
+    ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill();
+    if (!segs.length) return;
+    if (segs.length === 1) {
+      const s = segs[0];
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fillStyle = s.color; ctx.fill();
+      ctx.fillStyle = textColor(s.color); ctx.font = `900 ${Math.round(size / 12)}px sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s.label, cx, cy);
+      return;
+    }
+    segs.forEach(s => {
+      const a0 = -Math.PI / 2 + rot + s.start, a1 = -Math.PI / 2 + rot + s.end;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a0, a1); ctx.closePath();
+      ctx.fillStyle = s.color; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2; ctx.stroke();
+      // 文字固定沿半徑朝外、跟著轉盤剛性轉動（不做左右翻面，避免轉動中字突然翻轉被誤會）
+      const span = s.end - s.start, mid = (a0 + a1) / 2;
+      const cap = s.label.length <= 3 ? size / 8 : size / 16;
+      const maxH = Math.min(cap, 2 * R * 0.62 * Math.sin(Math.min(span, Math.PI) / 2) * 0.9);
+      if (maxH < 7) return;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(mid);
+      let fs = maxH;
+      ctx.font = `800 ${fs}px sans-serif`;
+      const maxW = R * 0.78, tw = ctx.measureText(s.label).width;
+      if (tw > maxW) { fs = Math.max(7, fs * maxW / tw); ctx.font = `800 ${fs}px sans-serif`; }
+      ctx.fillStyle = textColor(s.color); ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText(s.label, R - 14, 0);
+      ctx.restore();
+    });
+    ctx.beginPath(); ctx.arc(cx, cy, size * 0.06, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, size * 0.045, 0, TAU); ctx.fillStyle = '#262938'; ctx.fill();
+  }
+
+  const segAtPointer = () => { const a = ((-rot) % TAU + TAU) % TAU; return (scene?.segs || []).findIndex(s => a >= s.start && a < s.end); };
+  // 動畫依絕對時間（Date.now）計算，控制台與顯示頁畫面一致；中途才開啟的顯示頁也會接在正確位置
+  function runSpin(sp) {
+    animId = sp.id;
+    let last = segAtPointer();
+    const step = () => {
+      if (animId !== sp.id) return;
+      const k = Math.min(1, Math.max(0, (Date.now() - sp.startAt) / sp.dur));
+      rot = sp.from + sp.delta * (1 - Math.pow(1 - k, 3));
+      draw();
+      const idx = segAtPointer();
+      if (idx !== last) { tick(); last = idx; }
+      if (k < 1) requestAnimationFrame(step);
+    };
+    step();
+  }
+
+  // ── 畫面切換與控制 ──
+  function showWheel() { ui.screen = 'wheel'; ui.result = null; publish(); }
+  function showSelect() {
+    if (spinning) return;
+    ui.screen = 'select'; ui.result = null;
+    publish(); renderSelect();
+  }
+  function hideResult() { if (VIEW === 'display' || !ui.result) return; ui.result = null; publish(); }
+  $('#result').onclick = hideResult;
+  canvas.onclick = spin;
+  $('#backSelect').onclick = showSelect;
+  $('#resetPool').onclick = () => {
+    if (spinning || !confirm(t('resetConfirm'))) return;
+    if (state.mode === 'team' && state.team) newTeamRound(state.team.ids);
+    else newRound(state.poolBase || state.pool);
+    ui.result = null; publish();
+  };
+  const BGS = ['transparent', 'green', 'dark'];
+  function applyBg(bg) {
+    document.body.classList.remove('bg-green', 'bg-dark');
+    if (bg !== 'transparent') document.body.classList.add('bg-' + bg);
+  }
+  $('#bgToggle').onclick = () => { state.bg = BGS[(BGS.indexOf(state.bg) + 1) % BGS.length]; save(); applyStaticText(); publish(); };
+  $('#muteToggle').onclick = () => { state.mute = !state.mute; save(); applyStaticText(); publish(); };
+  $$('.langSel').forEach(s => s.onchange = () => { setLang(s.value, true); renderSelect(); if (ui.screen === 'wheel') publish(); });
+
+  let toastTimer;
+  function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 1800); }
+
+  $$('.closeBtn').forEach(b => b.onclick = () => b.closest('.modal').classList.add('hidden'));
+  addEventListener('keydown', e => {
+    if (VIEW === 'display' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    const openModal = $$('.modal').find(m => !m.classList.contains('hidden'));
+    if (openModal) { if (e.key === 'Escape') openModal.classList.add('hidden'); return; }
+    if (ui.screen !== 'wheel') return;
+    if (ui.result) { if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); hideResult(); } return; }
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); spin(); }
+    else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('clean');
+    else if (e.key === 'Escape') showSelect();
+  });
+  addEventListener('resize', () => { if (scene && scene.screen === 'wheel') { resize(); draw(); } });
+
+  // ── OBS 設定 ──
+  $('#openObs').onclick = () => {
+    const base = location.href.split(/[?#]/)[0];
+    $('#urlControl').value = `${base}?view=control&lang=${LANG}`;
+    $('#urlDisplay').value = `${base}?view=display`;
+    $('#obsPanel').classList.remove('hidden');
+  };
+  $$('[data-copy]').forEach(b => b.onclick = async () => {
+    const inp = document.getElementById(b.dataset.copy);
+    try { await navigator.clipboard.writeText(inp.value); } catch { inp.select(); document.execCommand('copy'); }
+    b.textContent = t('copied'); setTimeout(() => b.textContent = t('copy'), 1500);
+  });
+
+  // ── 紀錄面板 ──
+  function openLog() {
+    const body = $('#logBody'); body.textContent = '';
+    if (!log.length) body.textContent = t('noLog');
+    else {
+      const tb = document.createElement('table');
+      const thead = document.createElement('thead'), hr = document.createElement('tr');
+      ['colTime', 'colRound', 'colMode', 'colNo', 'colName', 'colResult', 'colWheel'].forEach(k => { const th = document.createElement('th'); th.textContent = t(k); hr.append(th); });
+      thead.append(hr); tb.append(thead);
+      const tbody = document.createElement('tbody');
+      const rounds = [...new Set(log.map(r => r.round))];
+      let prev = null;
+      log.slice().reverse().forEach(r => {
+        const tr = document.createElement('tr');
+        if (r.round !== prev) tr.className = 'round-start';
+        prev = r.round;
+        [fmtTime(r.t), '#' + (rounds.indexOf(r.round) + 1), t('mode' + (r.mode || 'draw')), r.no, r.name, r.result || t('won'), r.wheel || '']
+          .forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
+        tbody.append(tr);
+      });
+      tb.append(tbody); body.append(tb);
+    }
+    $('#logPanel').classList.remove('hidden');
+  }
+  const fmtTime = iso => { const d = new Date(iso); const p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+  $('#openLog').onclick = openLog; $('#openLog2').onclick = openLog;
+  $('#logClear').onclick = () => { if (confirm(t('clearConfirm'))) { log = []; saveLog(); openLog(); } };
+  $('#logExport').onclick = () => {
+    const rounds = [...new Set(log.map(r => r.round))];
+    const esc = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const rows = [['colTime', 'colRound', 'colRoundStart', 'colMode', 'colNo', 'colName', 'colResult', 'colPool', 'colWeight', 'colRemove', 'colWheel'].map(k => t(k))]
+      .concat(log.map(r => [fmtTime(r.t), rounds.indexOf(r.round) + 1, fmtTime(r.round), t('mode' + (r.mode || 'draw')), r.no, r.name,
+        r.result || t('won'), r.poolSize, r.weight, r.mode === 'team' ? '' : (r.removeMode ? t('yes') : t('no')), r.wheel || '']));
+    const csv = '﻿' + rows.map(r => r.map(esc).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    a.download = `${t('csvName')}_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.csv`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
+  // ── 音效（控制台不出聲，避免與顯示頁重複；單頁模式照設定） ──
+  let ac = null;
+  const audio = () => (ac ||= new (window.AudioContext || window.webkitAudioContext)());
+  const soundOn = () => VIEW === 'display' ? !(scene && scene.mute) : VIEW === 'all' && !state.mute;
+  function beep(freq, dur, type = 'square', vol = 0.06, when = 0) {
+    if (!soundOn()) return;
+    try {
+      const a = audio(), o = a.createOscillator(), g = a.createGain();
+      o.type = type; o.frequency.value = freq;
+      const tt = a.currentTime + when;
+      g.gain.setValueAtTime(vol, tt); g.gain.exponentialRampToValueAtTime(0.0001, tt + dur);
+      o.connect(g).connect(a.destination); o.start(tt); o.stop(tt + dur);
+    } catch {}
+  }
+  const tick = () => beep(1400, 0.03, 'square', 0.04);
+  const fanfare = () => [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.25, 'triangle', 0.08, i * 0.09));
+
+  function textColor(hex) {
+    const h = hex.replace('#', ''); const n = parseInt(h.length === 3 ? h.replace(/./g, c => c + c) : h, 16);
+    const r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 160 ? '#15171f' : '#ffffff';
+  }
+
+  // ── 啟動 ──
+  if (VIEW === 'display') {
+    // BroadcastChannel 與 storage 事件可能各送一次同一場景；重複渲染無害（同一次轉動不會重播）
+    const recv = sc => { if (sc) render(sc); };
+    if (bc) bc.onmessage = e => recv(e.data);
+    addEventListener('storage', e => { if (e.key === SCENE_LS && e.newValue) { try { recv(JSON.parse(e.newValue)); } catch {} } });
+    setLang(params.get('lang') || detectLang(), false);
+    const init = load(SCENE_LS, null);
+    render(init || { seq: 0, lang: LANG, screen: 'select', mode: 'draw', bg: 'transparent', segs: [] });
+  } else {
+    // 下載連結只在網站上顯示（本機開啟時本身就是單機版）
+    if (/^https?:$/.test(location.protocol)) $('#dlLink').classList.remove('hidden');
+    setLang(params.get('lang') || state.lang || detectLang(), !!params.get('lang'));
+    renderSelect();
+    publish();   // 開啟時先送一次「選人中」場景，讓顯示頁清空
+  }
+})();
+</script>
+</body>
+</html>
