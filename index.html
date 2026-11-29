@@ -71,7 +71,7 @@
   #logBody tr.round-start td { border-top: 2px solid var(--line); }
   #teamSetup .row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
   #teamSetup .row > .lbl { width: 7em; color: var(--muted); }
-  #teamRows { display: grid; grid-template-columns: auto 8em 7em; gap: 6px 12px; align-items: center; margin: 4px 0 12px 7.6em; }
+  #teamRows { display: grid; grid-template-columns: 14px 8em 7em; justify-content: start; gap: 6px 12px; align-items: center; margin: 4px 0 12px 7.6em; }
   #teamRows .sw { width: 14px; height: 14px; border-radius: 4px; }
   #teamRows input { width: 100%; }
   #teamSum.bad { color: var(--danger); font-weight: 700; }
@@ -321,6 +321,8 @@
     teamCfg: { codes: ['A', 'B'], sizes: [0, 0] }, team: null,
     bg: 'light', mute: false, lang: null,
   }, VIEW === 'display' ? {} : load(LS, {}));
+  // 舊版存的背景（當時預設深色）改為淺色一次；之後使用者自己選的背景照常保留
+  if (state.uiVer !== 2) { state.bg = 'light'; state.uiVer = 2; }
   let log = load(LOG_LS, []);
   const save = () => { if (VIEW !== 'display') localStorage.setItem(LS, JSON.stringify(state)); };
   const saveLog = () => localStorage.setItem(LOG_LS, JSON.stringify(log));
@@ -482,7 +484,7 @@
     $('#teamN').textContent = cfg().codes.length;
     const rows = $('#teamRows'); rows.textContent = '';
     cfg().codes.forEach((code, i) => {
-      const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = TEAM_COLORS[i % TEAM_COLORS.length];
+      const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = teamColor(i);
       const ci = document.createElement('input'); ci.type = 'text'; ci.value = code; ci.placeholder = t('codePh');
       ci.oninput = () => { cfg().codes[i] = ci.value.trim(); save(); checkTeam(); };
       const si = document.createElement('input'); si.type = 'number'; si.min = 0; si.value = cfg().sizes[i] ?? 0;
@@ -640,7 +642,7 @@
     if (state.mode === 'team' && state.team) {
       const T = state.team;
       sc.side = { kind: 'team',
-        pick: unassigned().filter(id => byId(id)).map(id => { const m = byId(id); return { id, name: dnm(m), color: m.color, cur: T.current === id }; }),
+        pick: unassigned().filter(id => byId(id)).map(id => { const m = byId(id); return { id, name: dnm(m), color: m.pen || m.color, cur: T.current === id }; }),
         teams: T.codes.map((code, i) => ({ code, color: teamColor(i), cap: `${T.sizes[i] - teamLeft(i)} / ${T.sizes[i]}`,
           members: T.order.filter(id => T.assign[id] === i).map(nameOf).join('、') || '—' })),
         current: T.current ? { text: t('nowTurn', { name: nameOf(T.current) }), empty: false } : { text: teamDone() ? t('teamDone') : t('pickOne'), empty: true },
@@ -712,8 +714,9 @@
     const pl = $('#pickList'); pl.textContent = '';
     s.pick.forEach(p => {
       const c = document.createElement('span');
-      c.className = 'chip on' + (p.cur ? ' cur' : '');
-      c.style.background = p.color; c.style.borderColor = p.color; c.style.color = textColor(p.color);
+      // 平常不上底色；點選中的那位換成手燈色
+      c.className = 'chip' + (p.cur ? ' on cur' : '');
+      if (p.cur) { c.style.background = p.color; c.style.borderColor = p.color; c.style.color = textColor(p.color); }
       c.textContent = p.name;
       if (VIEW !== 'display') c.onclick = () => { if (spinning || ui.result) return; state.team.current = state.team.current === p.id ? null : p.id; save(); publish(); };
       pl.append(c);
