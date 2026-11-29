@@ -27,8 +27,9 @@ An unofficial, fan-made spinning wheel for streams: pick members, then draw winn
 
 1. Open the wheel in your browser and click **🪟 Open display window**. A green-screen window with only the wheel opens.
 2. In OBS, add a **Window Capture** of that window.
-3. Right-click the source → Filters → add **Chroma Key** to remove the green.
-4. Use the original page; the display window stays in sync.
+3. Right-click the source → Filters → add **Color Key** (Key Color Type: Custom Color, `#00FF00`) with a low Similarity, so only the green is removed.
+4. Add **Crop/Pad** and set Top to about 70 to cut off the window's title bar and address bar.
+5. Use the original page; the display window stays in sync.
 
 Or add the page itself as a Browser source, set the background to Transparent, and use right-click → Interact. Details: [How to use](https://banner25387.github.io/holo-wheel/help.html?lang=en).
 
@@ -36,17 +37,19 @@ Or add the page itself as a Browser source, set the background to Transparent, a
 
 1. ブラウザでルーレットを開き、**🪟 表示ウィンドウを開く** を押します。ルーレットだけのグリーンバックのウィンドウが開きます。
 2. OBS で、そのウィンドウの **ウィンドウキャプチャ** を追加します。
-3. ソースを右クリック →「フィルタ」→ **クロマキー** を追加して緑を消します。
-4. あとは元のページで操作すると、表示ウィンドウも同期します。
+3. ソースを右クリック →「フィルタ」→ **カラーキー** を追加し、「色キーの種類」を「カスタム色」・`#00FF00` にし、「類似性」を低めにして緑だけを消します。
+4. **クロップ/パッド** を追加し、「上」を 70 前後にしてタイトルバーとアドレスバーを切り取ります。
+5. あとは元のページで操作すると、表示ウィンドウも同期します。
 
-このページをそのままブラウザソースにして背景を「透過」にし、右クリック →「対話」で操作する方法もあります。詳しくは[使い方](https://banner25387.github.io/holo-wheel/help.html?lang=ja)へ。
+このページをそのままブラウザソースにして背景を「透過」にし、右クリック →「対話 (操作)」で操作する方法もあります。詳しくは[使い方](https://banner25387.github.io/holo-wheel/help.html?lang=ja)へ。
 
 ---
 
 1. 用瀏覽器開轉盤，按 **🪟 開啟顯示視窗**，會開出只有轉盤的綠幕視窗。
 2. OBS 新增 **視窗擷取**，選這個視窗。
-3. 對來源按右鍵 →「濾鏡」→ 加 **色度鍵** 去掉綠色。
-4. 之後在原本的頁面操作，顯示視窗會同步。
+3. 對來源按右鍵 →「濾鏡」→ 加 **色彩鍵**，「關鍵顏色類型」選「自訂色彩」填 `#00FF00`、「相似性」調低，只去掉綠色。
+4. 再加 **剪裁/填充**，「上方」填 70 左右，裁掉視窗的標題列和網址列。
+5. 之後在原本的頁面操作，顯示視窗會同步。
 
 也可以把頁面直接當瀏覽器來源，背景切成「透明」，右鍵 →「互動」操作。詳見[使用方法](https://banner25387.github.io/holo-wheel/help.html?lang=zh)。
 

@@ -67,16 +67,17 @@
       <h3>方法 A：ブラウザで操作する（おすすめ）</h3>
       <ol>
         <li>このページ（ルーレット）を Chrome などで開き、<b>🪟 表示ウィンドウを開く</b> を押します。ルーレットだけのグリーンバックのウィンドウが開きます（ダブルクリックで全画面）。</li>
-        <li>OBS で <b>「ウィンドウキャプチャ」</b> を追加し、そのウィンドウを選びます。キャプチャ方法は「Windows 10（1903以降）」、効果音も入れる場合は「音声をキャプチャ」にチェックを入れます。</li>
-        <li>ソースを右クリック →「フィルタ」→ <b>「クロマキー」</b> を追加して緑を消します。</li>
+        <li>OBS で <b>「ウィンドウキャプチャ」</b> を追加し、そのウィンドウを選びます。キャプチャ方法は「新方式 (WGC)」、効果音も入れる場合は「音声をキャプチャ (ベータ版)」にチェックを入れます。</li>
+        <li>ソースを右クリック →「フィルタ」→「エフェクトフィルタ」に <b>「カラーキー」</b> を追加します。「色キーの種類」は「カスタム色」、「キーの色」は <code>#00FF00</code> にして、「類似性」を低め（1〜80 くらい）から少しずつ上げ、緑だけが消えるところで止めます。</li>
+        <li>ウィンドウ上部のタイトルバーとアドレスバーも映るので、同じ「エフェクトフィルタ」に <b>「クロップ/パッド」</b> を追加し、「上」を 70 前後にして切り取ります（バーが消えるまで数値を調整）。</li>
         <li>あとは元のページで操作すれば、表示ウィンドウが同期します。</li>
       </ol>
-      <div class="tip">表示ウィンドウは最小化しないでください（他のウィンドウの後ろなら OK）。キャプチャが真っ黒になる場合は、Chrome の設定 →「システム」で、グラフィック アクセラレーションをオフにしてください。上部のアドレスバーが映る場合は、OBS でソースを <kbd>Alt</kbd>＋ドラッグして切り取れます。</div>
+      <div class="tip">表示ウィンドウは最小化しないでください（他のウィンドウの後ろなら OK）。キャプチャが真っ黒になる場合は、Chrome の設定 →「システム」で、グラフィック アクセラレーションをオフにしてください。サブモニターがあれば、表示ウィンドウをダブルクリックして全画面にすると、バー自体が消えます（<kbd>Esc</kbd> で戻る）。</div>
       <h3>方法 B：OBS の中で操作する</h3>
       <ol>
         <li>OBS で「ブラウザ」ソースを追加し、このページの URL を入れます（幅 1920・高さ 1080）。</li>
         <li>ルーレット画面の「背景」を <b>透過</b> にします。</li>
-        <li>ソースを右クリック →「対話」で開いたウィンドウの中で操作します。</li>
+        <li>ソースを右クリック →「対話 (操作)」で開いたウィンドウの中で操作します。</li>
       </ol>
     </section>
     <section class="card">
@@ -128,11 +129,12 @@
       <h3>Option A: control it from your browser (recommended)</h3>
       <ol>
         <li>Open the wheel in Chrome (or similar) and click <b>🪟 Open display window</b>. A green-screen window with only the wheel opens (double-click for fullscreen).</li>
-        <li>In OBS, add a <b>Window Capture</b> of that window. Capture method "Windows 10 (1903 and up)"; check "Capture Audio" for sound.</li>
-        <li>Right-click the source → Filters → add <b>Chroma Key</b> to remove the green.</li>
+        <li>In OBS, add a <b>Window Capture</b> of that window. Set Capture Method to "Modern (WGC)"; check "Capture Audio (BETA)" for sound.</li>
+        <li>Right-click the source → Filters → under Effect Filters, add <b>Color Key</b>. Set Key Color Type to "Custom Color", Key Color to <code>#00FF00</code>, then raise Similarity from a low value (about 1–80) until only the green disappears.</li>
+        <li>The window's title bar and address bar are captured too, so add <b>Crop/Pad</b> under the same Effect Filters and set Top to about 70 (adjust until the bars disappear).</li>
         <li>Use the original page; the display window stays in sync.</li>
       </ol>
-      <div class="tip">Don't minimize the display window (it can sit behind other windows). If the capture is black, turn off "Use graphics acceleration when available" in Chrome settings → System. If the address bar shows, crop it in OBS with <kbd>Alt</kbd>+drag.</div>
+      <div class="tip">Don't minimize the display window (it can sit behind other windows). If the capture is black, turn off "Use graphics acceleration when available" in Chrome settings → System. With a second monitor, double-click the display window to go fullscreen and the bars disappear (<kbd>Esc</kbd> to exit).</div>
       <h3>Option B: control it inside OBS</h3>
       <ol>
         <li>Add a Browser source in OBS with this page's URL (1920×1080).</li>
@@ -189,11 +191,12 @@
       <h3>方法 A：在瀏覽器操作（建議）</h3>
       <ol>
         <li>用 Chrome 等瀏覽器開轉盤，按 <b>🪟 開啟顯示視窗</b>，會開出只有轉盤的綠幕視窗（雙擊可全螢幕）。</li>
-        <li>OBS 新增 <b>「視窗擷取」</b>，選這個視窗。擷取方式選「Windows 10（1903 以上）」，要音效就勾「擷取音訊」。</li>
-        <li>對來源按右鍵 →「濾鏡」→ 加 <b>「色度鍵」</b> 去掉綠色。</li>
+        <li>OBS 新增 <b>「視窗擷取」</b>，選這個視窗。擷取方式選「新版 (WGC)」，要音效就勾「擷取音訊（測試版）」。</li>
+        <li>對來源按右鍵 →「濾鏡」→ 在「特效濾鏡」加 <b>「色彩鍵」</b>。「關鍵顏色類型」選「自訂色彩」，「關鍵顏色」填 <code>#00FF00</code>，「相似性」從低（約 1～80）慢慢往上調，調到只有綠色消失為止。</li>
+        <li>視窗上方的標題列和網址列也會被擷取，在同一個「特效濾鏡」再加 <b>「剪裁/填充」</b>，「上方」填 70 左右裁掉（調到上方那條消失為止）。</li>
         <li>之後在原本的頁面操作，顯示視窗會同步。</li>
       </ol>
-      <div class="tip">顯示視窗不要最小化（被其他視窗蓋住沒關係）。畫面全黑時，到 Chrome 設定 →「系統」關閉圖形加速功能。上方網址列入鏡的話，在 OBS 對來源 <kbd>Alt</kbd>＋拖曳裁掉。</div>
+      <div class="tip">顯示視窗不要最小化（被其他視窗蓋住沒關係）。畫面全黑時，到 Chrome 設定 →「系統」關閉圖形加速功能。有第二個螢幕的話，雙擊顯示視窗進入全螢幕，上方那條就會消失（<kbd>Esc</kbd> 退出）。</div>
       <h3>方法 B：在 OBS 裡操作</h3>
       <ol>
         <li>OBS 新增「瀏覽器」來源，填這個頁面的網址（1920×1080）。</li>

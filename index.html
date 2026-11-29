@@ -849,7 +849,7 @@
   });
   addEventListener('resize', () => { if (scene && scene.screen === 'wheel') { resize(); draw(); } });
 
-  // ── 開啟顯示視窗（給 OBS 視窗擷取；綠幕背景配色度鍵） ──
+  // ── 開啟顯示視窗（給 OBS 視窗擷取；綠幕背景配色彩鍵） ──
   $$('.popDisp').forEach(b => b.onclick = () => {
     const base = location.href.split(/[?#]/)[0];
     dispWin = window.open(`${base}?view=display&bg=green`, 'holoWheelDisplay', 'popup,width=1280,height=720');
