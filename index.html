@@ -45,6 +45,7 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 2px solid var(--line); background: var(--chip); color: var(--chipText); cursor: pointer; user-select: none; font-size: 14px; }
   .chip .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .chip .mark { font-size: 15px; line-height: 1; }
   .chip.on { color: #0b1020; font-weight: 700; }
   .chip .w { display: none; align-items: center; gap: 2px; margin-left: 4px; }
   body.mode-draw .chip.on .w { display: inline-flex; }
@@ -105,6 +106,8 @@
   body.clean #controls, body.clean #remain, body.clean #hint { display: none; }
   body.clean.mode-draw #history { display: none; }
   body.clean #pickPanel, body.view-display #pickPanel { top: 12px; max-height: calc(100% - 24px); }
+  /* 顯示視窗只放轉盤：名單、分隊、剩餘人數都不顯示；轉完的結果卡片保留 */
+  body.view-display .side, body.view-display #remain, body.view-display #current,
   body.view-display #controls, body.view-display #hint, body.view-display #select,
   body.view-display .modal, body.view-display #toast { display: none !important; }
   body.view-display #canvas, body.view-display #pickPanel .chip { cursor: default; }
@@ -218,7 +221,6 @@
   const TAU = Math.PI * 2;
 
   // 檢視模式：all＝單頁全功能（預設，主持在這裡操作）；display＝顯示視窗（給 OBS 擷取，只看不操作）
-  // 停駐窗用的 control 檢視已移除（2026-11-30）
   const params = new URLSearchParams(location.search);
   const VIEW = params.get('view') === 'display' ? 'display' : 'all';
   // 顯示視窗（給 OBS 視窗擷取）用 &bg=green 固定背景，不跟控制台的背景設定
@@ -299,10 +301,17 @@
   const t = (k, v = {}) => (I18N[LANG][k] ?? I18N.zh[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
 
   // ── 資料 ──
-  const MEMBERS = [];          // {id, name, en, color, group, groupEn}；同名在多組 → 同 id，勾選同步
+  // 格子顏色＝粉彩色依名單順序輪替（成員以推しマーク辨識，不用代表色）
+  const PALETTE = ['#ffb3c7', '#ffd6a5', '#fdffb6', '#caffbf', '#9bf6ff', '#a0c4ff', '#bdb2ff', '#ffc6ff'];
+  // 選取時的底色＝hololive 7th fes. 官方手燈色（WHITE 在淺色畫面看不見，用淺灰）
+  const PENLIGHT = { RED: '#fe0000', BLUE: '#487ddc', WHITE: '#dfe2ea', ORANGE: '#ffa300', GREEN: '#008d39', PURPLE: '#6342c6',
+    PINK: '#eb51aa', YELLOW: '#fff100', 'LIGHT GREEN': '#56b19f', 'LIGHT BLUE': '#8fccda', 'LIGHT PINK': '#ffbde3', VIOLET: '#af70d8' };
+  const MEMBERS = [];          // {id, name, en, mark, pen, color, group, groupEn}；同名在多組 → 同 id，勾選同步
   (window.HOLO_MEMBERS || []).forEach(g => g.members.forEach(m => {
-    const [name, en, color] = m.length >= 3 ? m : [m[0], m[0], m[1]];
-    MEMBERS.push({ id: 'm:' + name, name, en, color, group: g.group, groupEn: g.en || g.group });
+    const [name, en, third, pen] = m.length >= 3 ? m : [m[0], m[0], m[1]];
+    const isColor = /^#[0-9a-f]{3,6}$/i.test(third || '');   // 舊格式（第三欄是色碼）也能讀
+    MEMBERS.push({ id: 'm:' + name, name, en, mark: isColor ? '' : (third || ''), pen: PENLIGHT[pen] || (/^#[0-9a-f]{6}$/i.test(pen || '') ? pen : null),
+      color: PALETTE[MEMBERS.length % PALETTE.length], group: g.group, groupEn: g.en || g.group });
   }));
 
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -321,6 +330,7 @@
   const allItems = () => MEMBERS.concat(state.custom.map(c => ({ ...c, en: c.name, group: '__custom' })));
   const byId = id => allItems().find(x => x.id === id);
   const dn = m => m ? (LANG === 'en' ? (m.en || m.name) : m.name) : '';
+  const dnm = m => m ? dn(m) + (m.mark ? ' ' + m.mark : '') : '';   // 名字＋推しマーク
   const nameOf = id => dn(byId(id));
   const weightOf = id => state.selected[id] || 1;
   const selectedIds = () => Object.keys(state.selected).filter(id => byId(id));
@@ -381,8 +391,11 @@
     const on = !!state.selected[m.id];
     const c = document.createElement('span');
     c.className = 'chip' + (on ? ' on' : '');
-    if (on) { c.style.background = m.color; c.style.borderColor = m.color; c.style.color = textColor(m.color); }
-    const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = on ? textColor(m.color) : m.color;
+    const hl = m.pen || m.color;   // 有手燈色用手燈色，沒有用格子色
+    if (on) { c.style.background = hl; c.style.borderColor = hl; c.style.color = textColor(hl); }
+    const dot = document.createElement('span');
+    if (m.mark) { dot.className = 'mark'; dot.textContent = m.mark; }
+    else { dot.className = 'dot'; dot.style.background = on ? textColor(m.color) : m.color; }
     const name = document.createElement('span'); name.textContent = dn(m);
     c.append(dot, name);
     const w = document.createElement('span'); w.className = 'w'; w.title = t('weightTitle');
@@ -516,7 +529,12 @@
   const teamLeft = i => state.team.sizes[i] - Object.values(state.team.assign).filter(x => x === i).length;
   const unassigned = () => state.team.ids.filter(id => !(id in state.team.assign));
   const teamDone = () => !state.team || unassigned().length === 0;
-  const teamColor = i => TEAM_COLORS[i % TEAM_COLORS.length];
+  const teamColor = i => pastel(TEAM_COLORS[i % TEAM_COLORS.length]);
+  // 轉盤用粉彩色：原色混 45% 白，各色仍可分辨、對眼睛較柔和
+  function pastel(hex) {
+    const h = hex.replace('#', ''), n = parseInt(h.length === 3 ? h.replace(/./g, c => c + c) : h, 16);
+    return '#' + [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => Math.round(v + (255 - v) * 0.45).toString(16).padStart(2, '0')).join('');
+  }
 
   // ── 轉盤邏輯（控制端） ──
   let rot = 0, spinning = false;
@@ -527,7 +545,7 @@
     if (state.mode === 'team' && state.team) {
       base = ensureSlots().map((ti, si) => ({ key: ti, slot: si, label: state.team.codes[ti], color: teamColor(ti), w: 1 }));
     } else {
-      base = (state.pool || []).filter(id => byId(id)).map(id => { const m = byId(id); return { key: id, label: dn(m), color: m.color, w: weightOf(id) }; });
+      base = (state.pool || []).filter(id => byId(id)).map(id => { const m = byId(id); return { key: id, label: dnm(m), color: m.color, w: weightOf(id) }; });
     }
     if (base.length === 2) {
       // 只剩兩格：自動切成交錯多格（A/B/A/B…），各自總佔比不變
@@ -587,7 +605,7 @@
       sub += '　' + (state.pool.length === 1 ? t('lastOne', { name: nameOf(state.pool[0]) }) : t('leftN', { n: state.pool.length }));
     }
     save();
-    ui.result = { label: t('won'), name: dn(m), color: m.color, sub };
+    ui.result = { label: t('won'), name: dnm(m), color: m.color, sub };
   }
 
   function finishTeam(teamIdx, wheelDesc, slot) {
@@ -622,7 +640,7 @@
     if (state.mode === 'team' && state.team) {
       const T = state.team;
       sc.side = { kind: 'team',
-        pick: unassigned().filter(id => byId(id)).map(id => { const m = byId(id); return { id, name: dn(m), color: m.color, cur: T.current === id }; }),
+        pick: unassigned().filter(id => byId(id)).map(id => { const m = byId(id); return { id, name: dnm(m), color: m.color, cur: T.current === id }; }),
         teams: T.codes.map((code, i) => ({ code, color: teamColor(i), cap: `${T.sizes[i] - teamLeft(i)} / ${T.sizes[i]}`,
           members: T.order.filter(id => T.assign[id] === i).map(nameOf).join('、') || '—' })),
         current: T.current ? { text: t('nowTurn', { name: nameOf(T.current) }), empty: false } : { text: teamDone() ? t('teamDone') : t('pickOne'), empty: true },

@@ -60,7 +60,11 @@ Download `holo-wheel.zip`, unzip, and open `index.html`. No internet connection 
 
 ## Member list / メンバーリスト / 成員名單
 
-Edit `members.js` to add or remove members. Colors are approximate, not official.
+Edit `members.js` to add or remove members. Oshi marks are taken from each talent's official X display name (as of 2026-11-30).
+
+`members.js` でメンバーを追加・削除できます。推しマークは各タレントの公式 X の表示名から取得しています（2026-11-30 時点）。
+
+成員名單可在 `members.js` 增刪。推しマーク取自各成員官方 X 帳號的顯示名稱（2026-11-30 當時）。
 
 ## Terms of use / 利用規約 / 使用條款
 

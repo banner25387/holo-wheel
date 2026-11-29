@@ -1,80 +1,79 @@
 // 轉盤 / ルーレット / Wheel — member list
-// 格式 Format：{ group: '分組名', en: 'English group name', members: [ ['日文名', 'English name', '#color'], ... ] }
+// 格式 Format：{ group: '分組名', en: 'English group name', members: [ ['日文名', 'English name', '推しマーク', '手燈色 penlight'], ... ] }
 // 名單依官網 Source: https://hololive.hololivepro.com/talents（2026-11-30）。可自行增刪，改完重新整理頁面即可。
-// 同一人出現在多組時勾選同步，轉盤上只出現一次。代表色為近似色，非官方色碼。
-// Colors are approximate, not official. This is an unofficial fan-made tool.
+// 推しマーク：取自各成員官方 X 帳號的顯示名稱（2026-11-30）；AZKi、ネリッサ、キアラ參考ホロライブ非公式wiki。
+// Oshi marks: from each talent's official X display name (2026-11-30); AZKi, Nerissa and Kiara from the unofficial hololive wiki (seesaawiki).
+// 手燈色 Penlight color：hololive 7th fes. 官方 PENLIGHT COLORS（12 色名）；未出演者用相近的色名。
+// 同一人出現在多組時勾選同步，轉盤上只出現一次。This is an unofficial fan-made tool.
 window.HOLO_MEMBERS = [
   { group: '0期生', en: 'Gen 0', members: [
-    ['ときのそら', 'Tokino Sora', '#3d8bff'], ['ロボ子さん', 'Robocosan', '#c49a6c'], ['AZKi', 'AZKi', '#e91e63'],
-    ['さくらみこ', 'Sakura Miko', '#ff6fa8'], ['星街すいせい', 'Hoshimachi Suisei', '#4fc3f7'],
+    ['ときのそら', 'Tokino Sora', '🐻💿', 'BLUE'], ['ロボ子さん', 'Robocosan', '🤖', 'PINK'], ['AZKi', 'AZKi', '⚒️', 'PINK'],
+    ['さくらみこ', 'Sakura Miko', '🌸', 'LIGHT PINK'], ['星街すいせい', 'Hoshimachi Suisei', '☄️', 'BLUE'],
   ]},
   { group: '1期生', en: 'Gen 1', members: [
-    ['アキ・ローゼンタール', 'Aki Rosenthal', '#f48fb1'], ['赤井はあと', 'Akai Haato', '#e53935'],
-    ['白上フブキ', 'Shirakami Fubuki', '#5ec8e5'], ['夏色まつり', 'Natsuiro Matsuri', '#ff8a3d'],
+    ['アキ・ローゼンタール', 'Aki Rosenthal', '🍎', 'LIGHT GREEN'], ['赤井はあと', 'Akai Haato', '❤️‍🔥', 'RED'],
+    ['白上フブキ', 'Shirakami Fubuki', '🌽', 'WHITE'], ['夏色まつり', 'Natsuiro Matsuri', '🏮', 'ORANGE'],
   ]},
   { group: '2期生', en: 'Gen 2', members: [
-    ['百鬼あやめ', 'Nakiri Ayame', '#d32f2f'], ['癒月ちょこ', 'Yuzuki Choco', '#ec407a'], ['大空スバル', 'Oozora Subaru', '#ffd600'],
+    ['百鬼あやめ', 'Nakiri Ayame', '😈', 'RED'], ['癒月ちょこ', 'Yuzuki Choco', '💋', 'PINK'], ['大空スバル', 'Oozora Subaru', '🚑', 'YELLOW'],
   ]},
   { group: 'ホロライブゲーマーズ', en: 'hololive GAMERS', members: [
-    ['白上フブキ', 'Shirakami Fubuki', '#5ec8e5'], ['大神ミオ', 'Ookami Mio', '#d84315'],
-    ['猫又おかゆ', 'Nekomata Okayu', '#9575cd'], ['戌神ころね', 'Inugami Korone', '#fbc02d'],
+    ['白上フブキ', 'Shirakami Fubuki', '🌽', 'WHITE'], ['大神ミオ', 'Ookami Mio', '🌲', 'GREEN'],
+    ['猫又おかゆ', 'Nekomata Okayu', '🍙', 'PURPLE'], ['戌神ころね', 'Inugami Korone', '🥐', 'YELLOW'],
   ]},
   { group: '3期生', en: 'Gen 3', members: [
-    ['兎田ぺこら', 'Usada Pekora', '#64b5f6'], ['不知火フレア', 'Shiranui Flare', '#ff7043'],
-    ['白銀ノエル', 'Shirogane Noel', '#90a4ae'], ['宝鐘マリン', 'Houshou Marine', '#c62828'],
+    ['兎田ぺこら', 'Usada Pekora', '👯‍♀️', 'LIGHT BLUE'], ['不知火フレア', 'Shiranui Flare', '🔥', 'ORANGE'],
+    ['白銀ノエル', 'Shirogane Noel', '⚔️', 'WHITE'], ['宝鐘マリン', 'Houshou Marine', '🏴‍☠️', 'RED'],
   ]},
   { group: '4期生', en: 'Gen 4', members: [
-    ['角巻わため', 'Tsunomaki Watame', '#fff176'], ['常闇トワ', 'Tokoyami Towa', '#ab47bc'], ['姫森ルーナ', 'Himemori Luna', '#f8bbd0'],
+    ['角巻わため', 'Tsunomaki Watame', '🐏', 'YELLOW'], ['常闇トワ', 'Tokoyami Towa', '👾', 'VIOLET'], ['姫森ルーナ', 'Himemori Luna', '🍬', 'LIGHT PINK'],
   ]},
   { group: '5期生', en: 'Gen 5', members: [
-    ['雪花ラミィ', 'Yukihana Lamy', '#4dd0e1'], ['桃鈴ねね', 'Momosuzu Nene', '#ffb74d'],
-    ['獅白ぼたん', 'Shishiro Botan', '#b0bec5'], ['尾丸ポルカ', 'Omaru Polka', '#ef5350'],
+    ['雪花ラミィ', 'Yukihana Lamy', '☃️', 'LIGHT BLUE'], ['桃鈴ねね', 'Momosuzu Nene', '🍑🥟', 'ORANGE'],
+    ['獅白ぼたん', 'Shishiro Botan', '♌️', 'WHITE'], ['尾丸ポルカ', 'Omaru Polka', '🎪', 'RED'],
   ]},
   { group: '秘密結社holoX', en: 'holoX', members: [
-    ['ラプラス・ダークネス', 'La+ Darknesss', '#7e57c2'], ['鷹嶺ルイ', 'Takane Lui', '#ad1457'],
-    ['博衣こより', 'Hakui Koyori', '#f06292'], ['風真いろは', 'Kazama Iroha', '#26a69a'],
+    ['ラプラス・ダークネス', 'La+ Darknesss', '🛸💜', 'PURPLE'], ['鷹嶺ルイ', 'Takane Lui', '🥀', 'RED'],
+    ['博衣こより', 'Hakui Koyori', '🧪', 'LIGHT PINK'], ['風真いろは', 'Kazama Iroha', '🍃', 'LIGHT GREEN'],
   ]},
   { group: 'AREA15', en: 'AREA15', members: [
-    ['アユンダ・リス', 'Ayunda Risu', '#f48fb1'], ['ムーナ・ホシノヴァ', 'Moona Hoshinova', '#7e57c2'],
-    ['アイラニ・イオフィフティーン', 'Airani Iofifteen', '#81c784'],
+    ['アユンダ・リス', 'Ayunda Risu', '🐿️', 'LIGHT PINK'], ['ムーナ・ホシノヴァ', 'Moona Hoshinova', '🔮', 'PURPLE'],
+    ['アイラニ・イオフィフティーン', 'Airani Iofifteen', '🎨', 'GREEN'],
   ]},
   { group: 'holoro', en: 'holoro', members: [
-    ['クレイジー・オリー', 'Kureiji Ollie', '#e53935'], ['アーニャ・メルフィッサ', 'Anya Melfissa', '#ffb74d'],
-    ['パヴォリア・レイネ', 'Pavolia Reine', '#1e88e5'],
+    ['クレイジー・オリー', 'Kureiji Ollie', '🧟‍♀️', 'RED'], ['アーニャ・メルフィッサ', 'Anya Melfissa', '🍂', 'YELLOW'],
+    ['パヴォリア・レイネ', 'Pavolia Reine', '🦚', 'BLUE'],
   ]},
   { group: 'holoh3ro', en: 'holoh3ro', members: [
-    ['ベスティア・ゼータ', 'Vestia Zeta', '#9e9e9e'], ['カエラ・コヴァルスキア', 'Kaela Kovalskia', '#d32f2f'],
-    ['こぼ・かなえる', 'Kobo Kanaeru', '#29b6f6'],
+    ['ベスティア・ゼータ', 'Vestia Zeta', '📜', 'WHITE'], ['カエラ・コヴァルスキア', 'Kaela Kovalskia', '🔨', 'RED'],
+    ['こぼ・かなえる', 'Kobo Kanaeru', '☔', 'LIGHT BLUE'],
   ]},
   { group: 'Myth', en: 'Myth', members: [
-    ['森カリオペ', 'Mori Calliope', '#c2185b'], ['小鳥遊キアラ', 'Takanashi Kiara', '#ff7043'],
-    ['一伊那尓栖', "Ninomae Ina'nis", '#7e57c2'],
+    ['森カリオペ', 'Mori Calliope', '💀', 'LIGHT PINK'], ['小鳥遊キアラ', 'Takanashi Kiara', '🐔', 'ORANGE'],
+    ['一伊那尓栖', "Ninomae Ina'nis", '🐙', 'VIOLET'],
   ]},
   { group: 'Promise', en: 'Promise', members: [
-    ['IRyS', 'IRyS', '#e91e63'], ['オーロ・クロニー', 'Ouro Kronii', '#3f51b5'], ['ハコス・ベールズ', 'Hakos Baelz', '#e53935'],
+    ['IRyS', 'IRyS', '💎', 'PINK'], ['オーロ・クロニー', 'Ouro Kronii', '⏳', 'BLUE'], ['ハコス・ベールズ', 'Hakos Baelz', '🎲', 'RED'],
   ]},
   { group: 'Advent', en: 'Advent', members: [
-    ['シオリ・ノヴェラ', 'Shiori Novella', '#7e57c2'], ['古石ビジュー', 'Koseki Bijou', '#ba68c8'],
-    ['ネリッサ・レイヴンクロフト', 'Nerissa Ravencroft', '#283593'], ['フワワ・アビスガード', 'Fuwawa Abyssgard', '#81d4fa'],
-    ['モココ・アビスガード', 'Mococo Abyssgard', '#f8bbd0'],
+    ['シオリ・ノヴェラ', 'Shiori Novella', '👁‍🗨', 'WHITE'], ['古石ビジュー', 'Koseki Bijou', '🗿', 'PURPLE'],
+    ['ネリッサ・レイヴンクロフト', 'Nerissa Ravencroft', '🎼', 'BLUE'], ['フワワ・アビスガード', 'Fuwawa Abyssgard', '🐾', 'LIGHT BLUE'],
+    ['モココ・アビスガード', 'Mococo Abyssgard', '🐾', 'LIGHT PINK'],
   ]},
   { group: 'Justice', en: 'Justice', members: [
-    ['エリザベス・ローズ・ブラッドフレイム', 'Elizabeth Rose Bloodflame', '#c62828'], ['ジジ・ムリン', 'Gigi Murin', '#ffb300'],
-    ['セシリア・イマーグリーン', 'Cecilia Immergreen', '#43a047'], ['ラオーラ・パンテーラ', 'Raora Panthera', '#f06292'],
+    ['エリザベス・ローズ・ブラッドフレイム', 'Elizabeth Rose Bloodflame', '💄', 'RED'], ['ジジ・ムリン', 'Gigi Murin', '👧', 'ORANGE'],
+    ['セシリア・イマーグリーン', 'Cecilia Immergreen', '🍵', 'GREEN'], ['ラオーラ・パンテーラ', 'Raora Panthera', '🐱', 'PINK'],
   ]},
   { group: 'ReGLOSS', en: 'ReGLOSS', members: [
-    ['音乃瀬奏', 'Otonose Kanade', '#fdd835'], ['一条莉々華', 'Ichijou Ririka', '#ff80ab'],
-    ['儒烏風亭らでん', 'Juufuutei Raden', '#00897b'], ['轟はじめ', 'Todoroki Hajime', '#e0e0e0'],
+    ['音乃瀬奏', 'Otonose Kanade', '🎹✨', 'YELLOW'], ['一条莉々華', 'Ichijou Ririka', '🌃', 'PINK'],
+    ['儒烏風亭らでん', 'Juufuutei Raden', '🐚', 'GREEN'], ['轟はじめ', 'Todoroki Hajime', '🐧⚡', 'PURPLE'],
   ]},
   { group: 'FLOW GLOW', en: 'FLOW GLOW', members: [
-    ['響咲リオナ', 'Isaki Riona', '#ff5252'], ['虎金妃笑虎', 'Koganei Niko', '#ffa000'], ['水宮枢', 'Mizumiya Su', '#4fc3f7'],
-    ['輪堂千速', 'Rindo Chihaya', '#66bb6a'], ['綺々羅々ヴィヴィ', 'Kikirara Vivi', '#f48fb1'],
+    ['響咲リオナ', 'Isaki Riona', '🎤👑', 'PINK'], ['虎金妃笑虎', 'Koganei Niko', '☺️🐅', 'RED'], ['水宮枢', 'Mizumiya Su', '💬🔁💙', 'LIGHT BLUE'],
+    ['輪堂千速', 'Rindo Chihaya', '🎧🔧', 'LIGHT GREEN'], ['綺々羅々ヴィヴィ', 'Kikirara Vivi', '💅✨', 'LIGHT PINK'],
   ]},
   { group: 'アソビ★まわり隊！', en: 'アソビ★まわり隊！', members: [
-    ['熱千めら', 'Achichi Mela', '#ff7043'], ['宙科そぴあ', 'Sorashina Sopia', '#5c6bc0'],
-    ['鈴鳴つづり', 'Suzuna Tsuzuri', '#ffd54f'], ['百灯キョーコ', 'Hyakuto Kyoko', '#ec407a'],
-  ]},
-  { group: 'holoAN', en: 'holoAN', members: [
-    ['井月みちる', 'Izuki Michiru', '#80cbc4'], ['花園さやか', 'Hanazono Sayaka', '#f48fb1'], ['風白ゆき', 'Kazeshiro Yuki', '#b3e5fc'],
+    ['熱千めら', 'Achichi Mela', '🧯', 'LIGHT BLUE'], ['宙科そぴあ', 'Sorashina Sopia', '📡', 'BLUE'],
+    ['鈴鳴つづり', 'Suzuna Tsuzuri', '🐐💌', 'RED'], ['百灯キョーコ', 'Hyakuto Kyoko', '👮📢', 'ORANGE'],
   ]},
 ];
