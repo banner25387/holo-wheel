@@ -23,6 +23,7 @@
   body.bg-green { background: #00ff00; }
   body.bg-dark  { background: #11121a; }
   body.bg-light { background: #eef0f5; }
+  body.bg-dark #pointer { border-top-color: #ffffff; }   /* 指針顏色跟轉盤背景走，不跟介面主題 */
   button, select { font: inherit; color: inherit; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
   button:hover, select:hover { border-color: var(--accent); }
   button:disabled { opacity: .4; cursor: not-allowed; }
@@ -83,7 +84,7 @@
   #wheelWrap { position: relative; }
   #canvas { display: block; cursor: pointer; }
   #pointer { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); width: 0; height: 0;
-    border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 34px solid var(--pointer);
+    border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 34px solid #1d2030;
     filter: drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
   #current { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: var(--overlay); border-radius: 10px; padding: 6px 18px; font-size: 22px; font-weight: 700; white-space: nowrap; }
   #current.empty { color: var(--muted); font-size: 16px; font-weight: 400; }
@@ -135,6 +136,7 @@
     <a class="btnlink helpLink" href="help.html" target="_blank" data-i18n="helpBtn"></a>
     <button class="popDisp" data-i18n="popBtn"></button>
     <select class="langSel" aria-label="language"><option value="ja">日本語</option><option value="en">English</option><option value="zh">繁體中文</option></select>
+    <button id="themeToggle"></button>
     <span id="count"></span>
   </header>
   <div id="groups"></div>
@@ -236,7 +238,7 @@
       teamSetup: '分隊設定', close: '✕ 關閉', people: '參加人數', teamsN: '隊數', codes: '代號', codesHint: '（也可以直接改下面的代號）',
       sizes: '每隊人數', even: '平均分配', sumLbl: '合計', persons: '{n} 人', short: '（還差 {n} 人）', over: '（多了 {n} 人）',
       dupe: '代號重複', emptyCode: '代號不可空白', twoTeams: '至少要有兩隊有名額', codePh: '代號', teamStart: '▶ 開始分隊',
-      back: '← 回選人', reset: '↺ 重置本輪', bg: '背景：{v}', bgtransparent: '透明', bggreen: '綠幕', bglight: '淺色', bgdark: '深色',
+      back: '← 回選人', reset: '↺ 重置本輪', bg: '背景：{v}', bgtransparent: '透明', bggreen: '綠幕', bglight: '淺色', bgdark: '深色', themeLight: '☀️ 淺色', themeDark: '🌙 深色',
       sound: '🔊 音效', muted: '🔇 靜音', historyTitle: '本輪抽出順序', pickTitle: '待分隊（點一位再轉）', pickTitleView: '待分隊',
       teamsTitle: '分隊結果', hint: '點轉盤／空白鍵＝轉　H＝隱藏按鈕　Esc＝回選人',
       won: '抽中', nth: '第 {n} 抽', lastOne: '剩下最後一位：{name}', leftN: '剩 {n} 位', noRemove: '{n} 位（不移除模式）',
@@ -258,7 +260,7 @@
       teamSetup: 'チーム分け設定', close: '✕ 閉じる', people: '参加人数', teamsN: 'チーム数', codes: 'チーム名', codesHint: '（下で直接編集できます）',
       sizes: '各チームの人数', even: '均等に配分', sumLbl: '合計', persons: '{n} 人', short: '（あと {n} 人）', over: '（{n} 人多い）',
       dupe: 'チーム名が重複しています', emptyCode: 'チーム名が空です', twoTeams: '2チーム以上に枠が必要です', codePh: 'チーム名', teamStart: '▶ チーム分け開始',
-      back: '← 選択に戻る', reset: '↺ リセット', bg: '背景：{v}', bgtransparent: '透過', bggreen: 'グリーンバック', bglight: 'ライト', bgdark: 'ダーク',
+      back: '← 選択に戻る', reset: '↺ リセット', bg: '背景：{v}', bgtransparent: '透過', bggreen: 'グリーンバック', bglight: 'ライト', bgdark: 'ダーク', themeLight: '☀️ ライト', themeDark: '🌙 ダーク',
       sound: '🔊 効果音', muted: '🔇 ミュート', historyTitle: '今回の当選順', pickTitle: '未振り分け（1人選んで回す）', pickTitleView: '未振り分け',
       teamsTitle: 'チーム結果', hint: 'クリック／スペース＝回す　H＝ボタン非表示　Esc＝戻る',
       won: '当選', nth: '{n} 回目', lastOne: '残り 1 人：{name}', leftN: '残り {n} 人', noRemove: '{n} 人（除外なし）',
@@ -280,7 +282,7 @@
       teamSetup: 'Team setup', close: '✕ Close', people: 'Players', teamsN: 'Teams', codes: 'Labels', codesHint: '(you can edit them below)',
       sizes: 'Team sizes', even: 'Split evenly', sumLbl: 'Total', persons: '{n}', short: ' ({n} short)', over: ' ({n} over)',
       dupe: 'Duplicate labels', emptyCode: 'Empty label', twoTeams: 'At least 2 teams need slots', codePh: 'Label', teamStart: '▶ Start',
-      back: '← Back', reset: '↺ Reset round', bg: 'BG: {v}', bgtransparent: 'Transparent', bggreen: 'Green', bglight: 'Light', bgdark: 'Dark',
+      back: '← Back', reset: '↺ Reset round', bg: 'BG: {v}', bgtransparent: 'Transparent', bggreen: 'Green', bglight: 'Light', bgdark: 'Dark', themeLight: '☀️ Light', themeDark: '🌙 Dark',
       sound: '🔊 Sound', muted: '🔇 Muted', historyTitle: 'Draw order', pickTitle: 'Unassigned (pick one, then spin)', pickTitleView: 'Unassigned',
       teamsTitle: 'Teams', hint: 'Click/Space = spin   H = hide buttons   Esc = back',
       won: 'Winner', nth: 'Draw #{n}', lastOne: 'Last one left: {name}', leftN: '{n} left', noRemove: '{n} (no removal)',
@@ -319,7 +321,7 @@
     mode: 'draw', selected: {}, custom: [], removeMode: true, collapsed: {},
     pool: null, poolBase: null, history: [], roundId: null,
     teamCfg: { codes: ['A', 'B'], sizes: [0, 0] }, team: null,
-    bg: 'light', mute: false, lang: null,
+    bg: 'light', theme: 'light', mute: false, lang: null,
   }, VIEW === 'display' ? {} : load(LS, {}));
   // 舊版存的背景（當時預設深色）改為淺色一次；之後使用者自己選的背景照常保留
   if (state.uiVer !== 2) { state.bg = 'light'; state.uiVer = 2; }
@@ -347,6 +349,7 @@
     $$('.helpLink').forEach(a => a.href = `help.html?lang=${LANG}`);
     $('#bgToggle').textContent = t('bg', { v: t('bg' + state.bg) });
     $('#muteToggle').textContent = state.mute ? t('muted') : t('sound');
+    $('#themeToggle').textContent = state.theme === 'dark' ? t('themeDark') : t('themeLight');
   }
   function setLang(l, persist) {
     LANG = I18N[l] ? l : 'ja';
@@ -635,7 +638,7 @@
   // ── 場景：控制端產生、所有畫面依它渲染（顯示頁只收場景） ──
   let seq = 0, scene = null;
   function buildScene() {
-    const sc = { seq: ++seq, lang: LANG, screen: ui.screen, mode: state.mode, bg: state.bg, mute: state.mute, rot,
+    const sc = { seq: ++seq, lang: LANG, screen: ui.screen, mode: state.mode, bg: state.bg, theme: state.theme, mute: state.mute, rot,
       spin: ui.spin, result: ui.result, segs: [], side: null };
     if (ui.screen !== 'wheel') return sc;
     sc.segs = layout().map(s => ({ label: s.label, color: s.color, start: s.start, end: s.end }));
@@ -676,7 +679,8 @@
     const onWheel = sc.screen === 'wheel';
     if (VIEW !== 'display') $('#select').classList.toggle('hidden', onWheel);
     $('#wheel').classList.toggle('hidden', !onWheel);
-    applyBg(BG_FIXED || (onWheel || VIEW === 'display' ? sc.bg : (sc.bg === 'dark' ? 'dark' : 'light')));
+    applyBg(BG_FIXED || (onWheel || VIEW === 'display' ? sc.bg : (sc.theme === 'dark' ? 'dark' : 'light')));
+    document.body.classList.toggle('theme-dark', sc.theme === 'dark');   // 介面主題（淺色／深色）與轉盤背景分開
     document.body.classList.toggle('mode-draw', sc.mode === 'draw');
     document.body.classList.toggle('mode-team', sc.mode === 'team');
     if (onWheel) renderSide(sc);
@@ -823,9 +827,9 @@
   function applyBg(bg) {
     document.body.classList.remove('bg-green', 'bg-dark', 'bg-light');
     if (bg !== 'transparent') document.body.classList.add('bg-' + bg);
-    document.body.classList.toggle('theme-dark', bg === 'dark');
   }
   $('#bgToggle').onclick = () => { state.bg = BGS[(BGS.indexOf(state.bg) + 1) % BGS.length]; save(); applyStaticText(); publish(); };
+  $('#themeToggle').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; save(); applyStaticText(); publish(); };
   $('#muteToggle').onclick = () => { state.mute = !state.mute; save(); applyStaticText(); publish(); };
   $$('.langSel').forEach(s => s.onchange = () => { setLang(s.value, true); renderSelect(); if (ui.screen === 'wheel') publish(); });
 
