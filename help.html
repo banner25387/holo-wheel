@@ -21,6 +21,8 @@
   kbd { background: #f1f3f8; border: 1px solid #cfd4e0; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font-family: inherit; font-size: 13px; }
   .tip { background: #eaf6fb; border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 14px; }
   .note { color: var(--muted); font-size: 13px; }
+  .refs ol { font-size: 13px; line-height: 1.6; } .refs li { margin-bottom: 6px; overflow-wrap: anywhere; }
+  .refs .use { color: var(--muted); }
   [data-lang] { display: none; }
   body.ja [data-lang=ja], body.en [data-lang=en], body.zh [data-lang=zh] { display: block; }
 </style>
@@ -33,136 +35,150 @@
     <a id="back" href="index.html">← <span class="bk"></span></a>
   </div>
 
+  <!-- 中文為定稿，日文、英文由中文直譯（正翻回翻核對見工作區核對稿） -->
+
   <!-- ───────── 日本語 ───────── -->
   <div data-lang="ja">
     <section class="card">
-      <h2>1. 基本</h2>
+      <h2>1. 基本操作</h2>
       <ol>
-        <li>参加するメンバーをクリックして選びます（グループ名の「全選択」でまとめて選択）。メンバー以外の項目は下の「自由入力」で追加できます。</li>
-        <li>下のボタンで <b>🎯 抽選</b> か <b>👥 チーム分け</b> を選び、「▶ ルーレットへ」を押します。</li>
-        <li>ルーレットをクリック、または <kbd>Space</kbd> で回します。</li>
+        <li>メンバーをクリックして参加者を選びます（グループ横の「全選択」でグループごと選べます）。メンバー以外の項目（ゲスト、ステージなど）は「カスタム」タブに 1 行に 1 項目ずつ入力します。複数行をまとめて貼り付けることもできます。「▶ ルーレットへ」を押したタブで選んだ項目だけがルーレットに入ります。</li>
+        <li>下で <b>🎯 抽選</b> か <b>👥 チーム分け</b> を選び、「▶ ルーレットへ」を押します。</li>
+        <li>ルーレットをクリックするか、<kbd>Space</kbd> キーを押すと回ります。</li>
       </ol>
-      <p>ショートカット：<kbd>H</kbd> ボタンを隠す／<kbd>Esc</kbd> 選択画面に戻る。ルーレットは常に時計回りで、途中で向きが変わることはありません。</p>
+      <p>ショートカット：<kbd>H</kbd> でボタンを隠す、<kbd>Esc</kbd> でメンバー選択に戻る。ルーレットは必ず時計回りに回り、途中で向きが変わることはありません。</p>
     </section>
     <section class="card">
       <h2>2. 抽選</h2>
       <ul>
-        <li><b>重み</b>：選択中のメンバーの −／＋ で当選確率の倍率を変えられます（2 にすると 2 倍当たりやすい）。</li>
-        <li><b>当選者を除外</b>：チェックすると、当たった人は次から外れます。外すと何度でも当たります。</li>
-        <li>残り 2 人になると、2 人のマスが交互に細かく並びます（確率は変わりません）。</li>
-        <li>「↺ リセット」で今回の抽選をやり直せます（履歴は残ります）。</li>
+        <li><b>重み</b>：選択したメンバーの −／＋ で当選確率の倍率を調整します（2＝確率 2 倍）。</li>
+        <li><b>当選後に除外</b>：チェックすると、当選した人は次の回から出なくなります。チェックを外すと、同じ人が何度でも当選できます。</li>
+        <li>残り 2 人になると、ルーレットが自動で交互の小さなマスに分かれます（確率は変わりません）。</li>
+        <li>「↺ 今回をリセット」でやり直せます（履歴は残ります）。</li>
       </ul>
     </section>
     <section class="card">
       <h2>3. チーム分け</h2>
       <ol>
         <li>メンバーを選び、「👥 チーム分け」→「▶ ルーレットへ」。</li>
-        <li>チーム数、チーム名（A B C D／1 2 3 4／自由に編集）、各チームの人数を決めます。合計が参加人数と同じになると開始できます。</li>
-        <li>左のリストからメンバーを 1 人クリック → ルーレットを回すと、そのメンバーのチームが決まります。</li>
+        <li>チーム数、チーム記号（A B C D／1 2 3 4／カスタム）、各チームの人数を設定します。合計が参加人数と同じになると開始できます。</li>
+        <li>左側のメンバーを 1 人クリック → ルーレットを回して、その人が入るチームを決めます。</li>
       </ol>
-      <p>ルーレットのマスは「残りの枠 1 つ＝1 マス」でランダムに並びます。満員のチームは消え、空きが 1 チームだけになると残りの人は自動で入ります。</p>
+      <p>ルーレットは「残りの枠 1 つ＝1 マス」で、ランダムに並びます。満員になったチームのマスは消え、空きのあるチームが 1 つだけになると、残りの人は自動で加入します。</p>
     </section>
     <section class="card">
       <h2>4. 配信で使う（OBS）</h2>
-      <h3>方法 A：ブラウザで操作する（おすすめ）</h3>
+      <h3>ブラウザで操作し、OBS で表示する</h3>
       <ol>
-        <li>このページ（ルーレット）を Chrome などで開き、<b>🪟 表示ウィンドウを開く</b> を押します。ルーレットだけのグリーンバックのウィンドウが開きます（ダブルクリックで全画面）。</li>
-        <li>OBS で <b>「ウィンドウキャプチャ」</b> を追加し、そのウィンドウを選びます。キャプチャ方法は「新方式 (WGC)」、効果音も入れる場合は「音声をキャプチャ (ベータ版)」にチェックを入れます。</li>
-        <li>ソースを右クリック →「フィルタ」→「エフェクトフィルタ」に <b>「カラーキー」</b> を追加します。「色キーの種類」は「カスタム色」、「キーの色」は <code>#00FF00</code> にして、「類似性」を低め（1〜80 くらい）から少しずつ上げ、緑だけが消えるところで止めます。</li>
-        <li>ウィンドウ上部のタイトルバーとアドレスバーも映るので、同じ「エフェクトフィルタ」に <b>「クロップ/パッド」</b> を追加し、「上」を 70 前後にして切り取ります（バーが消えるまで数値を調整）。</li>
+        <li>Chrome などのブラウザでルーレットを開き、<b>🪟 表示ウィンドウを開く</b> を押すと、ルーレットだけのグリーンバックのウィンドウが開きます（ダブルクリックで全画面）。</li>
+        <li>OBS で <b>「ウィンドウキャプチャ」</b> を追加し、<b>「ルーレット（表示用）」</b>のウィンドウを選びます。「ウィンドウの一致優先順位」は「ウィンドウのタイトルに一致する必要があります」を選びます（表示ウィンドウを閉じたときに操作画面がキャプチャされるのを防ぐため）。キャプチャ方法は「新方式 (WGC)」を選び、効果音も入れる場合は「音声をキャプチャ (ベータ版)」にチェックを入れます。</li>
+        <li>ソースを右クリック →「フィルタ」→「エフェクトフィルタ」に <b>「カラーキー」</b> を追加します。「色キーの種類」は「カスタム色」を選び、「キーの色」に <code>#00FF00</code> を入力します。「類似性」は低い値（1〜80 くらい）から少しずつ上げ、緑だけが消えるところまで調整します。</li>
+        <li>ウィンドウ上部のタイトルバーとアドレスバーもキャプチャされるので、同じ「エフェクトフィルタ」に <b>「クロップ/パッド」</b> を追加し、「上」を 70 前後にして切り取ります（上のバーが消えるまで調整）。</li>
         <li>あとは元のページで操作すれば、表示ウィンドウが同期します。</li>
       </ol>
-      <div class="tip">表示ウィンドウは最小化しないでください（他のウィンドウの後ろなら OK）。キャプチャが真っ黒になる場合は、Chrome の設定 →「システム」で、グラフィック アクセラレーションをオフにしてください。サブモニターがあれば、表示ウィンドウをダブルクリックして全画面にすると、バー自体が消えます（<kbd>Esc</kbd> で戻る）。</div>
-      <h3>方法 B：OBS の中で操作する</h3>
-      <ol>
-        <li>OBS で「ブラウザ」ソースを追加し、このページの URL を入れます（幅 1920・高さ 1080）。</li>
-        <li>ルーレット画面の「背景」を <b>透過</b> にします。</li>
-        <li>ソースを右クリック →「対話 (操作)」で開いたウィンドウの中で操作します。</li>
-      </ol>
+      <div class="tip">表示ウィンドウは最小化しないでください（他のウィンドウに隠れていても問題ありません）。画面が真っ黒になる場合は、Chrome の設定 →「システム」でグラフィック アクセラレーションをオフにしてください。2 台目のモニターがある場合は、表示ウィンドウをダブルクリックして全画面にすると、上のバーが消えます（<kbd>Esc</kbd> で解除）。</div>
     </section>
     <section class="card">
       <h2>5. 履歴</h2>
       <ul>
-        <li>回した結果はすべて自動で保存されます。「📜 履歴」で確認、「⬇ CSV出力」で保存できます。</li>
-        <li>履歴はそのブラウザの中だけに保存されます。サーバーには送られず、他の人からは見えません。</li>
-        <li>Chrome と OBS では履歴が別々に保存されます。配信ではいつも同じ場所で操作してください。ブラウザのデータを消すと履歴も消えるので、大事な結果は CSV で保存してください。</li>
+        <li>ルーレットの結果は毎回自動で保存されます。「📜 ルーレット履歴」で確認でき、「⬇ CSV 出力」でファイルに保存できます。</li>
+        <li>履歴はあなたのブラウザの中だけに保存され、アップロードされないので、ほかの人には見えません。</li>
+        <li>Chrome と OBS の履歴は別々に保存されるので、配信中は同じ場所で操作してください。ブラウザのデータを消去すると履歴も削除されるため、大切な結果は CSV で出力してください。</li>
       </ul>
     </section>
     <section class="card">
       <h2>6. オフライン版</h2>
-      <p>選択画面下の「⬇ オフライン版をダウンロード」から zip をダウンロードし、解凍して <code>index.html</code> を開くだけで、インターネット接続なしで使えます。メンバーリストは <code>members.js</code> で編集できます。</p>
+      <p>メンバー選択画面の下にある「⬇ オフライン版をダウンロード」から zip をダウンロードし、解凍して <code>index.html</code> を開くだけで使えます。インターネット接続は不要です。メンバーリストは <code>members.js</code> で編集できます。</p>
     </section>
-    <p class="note">非公式のファンメイドツールです。カバー株式会社とは関係ありません。ホロライブプロダクションの二次創作ガイドラインに従ってご利用ください。収益化された配信を含め、どなたでも無料でご利用いただけます（販売・営利目的の再配布は禁止します）。</p>
+    <section class="card refs">
+      <h2>参考資料</h2>
+        <ol>
+          <li>COVER. (2026). <i>hololive production talents</i> [Web page]. Retrieved November 30, 2026, from <a href="https://hololive.hololivepro.com/talents">https://hololive.hololivepro.com/talents</a><br><span class="use">用途：メンバーリストとグループ分け</span></li>
+          <li>COVER. (2026, August 31). <i>二次創作ガイドライン / Derivative works guidelines</i>. <a href="https://hololivepro.com/terms/">https://hololivepro.com/terms/</a><br><span class="use">用途：利用条件と免責事項の根拠</span></li>
+          <li>COVER. (2026). <i>hololive 7th fes. Ridin' on Dreams: PENLIGHT COLORS</i> [Image]. Retrieved November 30, 2026, from <a href="https://hololivesuperexpo.hololivepro.com/2026/fes/cast/">https://hololivesuperexpo.hololivepro.com/2026/fes/cast/</a><br><span class="use">用途：メンバー選択時のペンライトカラー</span></li>
+          <li>Official X accounts of each talent, as linked from each talent page of hololive production. (2026). <i>Display names and profile banners</i>. Retrieved November 30, 2026, from <a href="https://x.com/">https://x.com/</a><br><span class="use">用途：推しマーク。アソビ★まわり隊！の 4 人の選択色は、各アカウントのヘッダー画像を参考</span></li>
+          <li>ホロライブ非公式wiki. (n.d.). <i>AZKi</i>; <i>Nerissa Ravencroft</i>; <i>Takanashi Kiara</i>. Seesaa Wiki. Retrieved November 30, 2026, from <a href="https://seesaawiki.jp/hololivetv/">https://seesaawiki.jp/hololivetv/</a><br><span class="use">用途：AZKi、ネリッサ、キアラの推しマーク</span></li>
+          <li>OBS Project. (2026). <i>OBS Studio</i> (ja-JP, zh-TW, en-US locale files) [Computer software]. GitHub. <a href="https://github.com/obsproject/obs-studio">https://github.com/obsproject/obs-studio</a><br><span class="use">用途：このページの OBS メニュー名と設定名</span></li>
+        </ol>
+      <p class="note">赤井はあと、戌神ころねは 7th fes. に出演していないため、選択色は近い色を使っており、出典はありません。</p>
+    </section>
+    <p class="note">非公式のファンメイドツールです。COVER とは関係ありません。ご利用の際はホロライブプロダクションの二次創作ガイドラインを守ってください。収益化された配信を含め、どなたでも無料で使えます（販売・営利目的の再配布は禁止）。</p>
   </div>
 
   <!-- ───────── English ───────── -->
   <div data-lang="en">
     <section class="card">
-      <h2>1. Basics</h2>
+      <h2>1. Basic operations</h2>
       <ol>
-        <li>Click members to select them ("Select all" on a group selects the whole group). Add anything else with the custom field at the bottom.</li>
-        <li>Choose <b>🎯 Draw</b> or <b>👥 Teams</b> at the bottom, then "▶ To wheel".</li>
+        <li>Click members to select participants ("Select all" next to a group selects the whole group). Enter other options (guests, stages, etc.) in the "Custom" tab, one per line; you can paste multiple lines at once. Only the items selected in the tab where you press "▶ Go to wheel" go on the wheel.</li>
+        <li>At the bottom, choose <b>🎯 Draw</b> or <b>👥 Teams</b>, then press "▶ Go to wheel".</li>
         <li>Click the wheel or press <kbd>Space</kbd> to spin.</li>
       </ol>
-      <p>Shortcuts: <kbd>H</kbd> hide buttons, <kbd>Esc</kbd> back to selection. The wheel always spins clockwise and never changes direction.</p>
+      <p>Shortcuts: <kbd>H</kbd> hides the buttons, <kbd>Esc</kbd> returns to member selection. The wheel always spins clockwise and never changes direction midway.</p>
     </section>
     <section class="card">
       <h2>2. Draw</h2>
       <ul>
-        <li><b>Weight</b>: use −/+ on a selected member to change their odds (2 = twice as likely).</li>
-        <li><b>Remove winner</b>: when checked, winners are removed from later spins.</li>
-        <li>When 2 remain, the wheel splits into alternating small segments (odds unchanged).</li>
-        <li>"↺ Reset round" starts the round over (history is kept).</li>
+        <li><b>Weight</b>: use −/+ on a selected member to adjust the odds multiplier (2 = twice the odds).</li>
+        <li><b>Remove after drawn</b>: when checked, a drawn person no longer appears from the next spin on; when unchecked, the same person can be drawn again.</li>
+        <li>When only 2 remain, the wheel automatically splits into small alternating segments (odds unchanged).</li>
+        <li>"↺ Reset this round" starts over (history is kept).</li>
       </ul>
     </section>
     <section class="card">
       <h2>3. Teams</h2>
       <ol>
-        <li>Select members, choose "👥 Teams", then "▶ To wheel".</li>
-        <li>Set the number of teams, labels (A B C D / 1 2 3 4 / custom) and team sizes. You can start once the total matches the number of players.</li>
-        <li>Click one member in the list on the left, then spin to decide their team.</li>
+        <li>Select members, then choose "👥 Teams" → "▶ Go to wheel".</li>
+        <li>Set the number of teams, labels (A B C D / 1 2 3 4 / custom), and team sizes. You can start only when the total equals the number of participants.</li>
+        <li>Click one member on the left → spin the wheel to decide which team they join.</li>
       </ol>
-      <p>Each remaining slot is one segment, shuffled randomly. Full teams disappear; when only one team has room, everyone left joins it automatically.</p>
+      <p>On the wheel, one remaining slot = one segment, arranged randomly. Segments of full teams disappear; when only one team has open slots, everyone left joins it automatically.</p>
     </section>
     <section class="card">
-      <h2>4. Streaming (OBS)</h2>
-      <h3>Option A: control it from your browser (recommended)</h3>
+      <h2>4. Using it on stream (OBS)</h2>
+      <h3>Control in the browser, display in OBS</h3>
       <ol>
-        <li>Open the wheel in Chrome (or similar) and click <b>🪟 Open display window</b>. A green-screen window with only the wheel opens (double-click for fullscreen).</li>
-        <li>In OBS, add a <b>Window Capture</b> of that window. Set Capture Method to "Modern (WGC)"; check "Capture Audio (BETA)" for sound.</li>
-        <li>Right-click the source → Filters → under Effect Filters, add <b>Color Key</b>. Set Key Color Type to "Custom Color", Key Color to <code>#00FF00</code>, then raise Similarity from a low value (about 1–80) until only the green disappears.</li>
-        <li>The window's title bar and address bar are captured too, so add <b>Crop/Pad</b> under the same Effect Filters and set Top to about 70 (adjust until the bars disappear).</li>
-        <li>Use the original page; the display window stays in sync.</li>
+        <li>Open the wheel in a browser such as Chrome and press <b>🪟 Open display window</b>. A green-screen window with only the wheel opens (double-click for fullscreen).</li>
+        <li>In OBS, add a <b>"Window Capture"</b> and select the <b>"Wheel (display)"</b> window. Set "Window Match Priority" to "Window title must match" (this prevents the control page from being captured when the display window is closed). Set "Capture Method" to "Modern (WGC)", and check "Capture Audio (BETA)" if you want the sound effects.</li>
+        <li>Right-click the source → "Filters" → add <b>"Color Key"</b> under "Effect Filters". Set "Key Color Type" to "Custom Color", enter <code>#00FF00</code> as "Key Color", and raise "Similarity" slowly from a low value (about 1–80) until only the green disappears.</li>
+        <li>The window's title bar and address bar are captured as well, so add <b>"Crop/Pad"</b> under the same "Effect Filters" and set "Top" to about 70 to cut them off (adjust until the bar at the top disappears).</li>
+        <li>After that, operate on the original page; the display window stays in sync.</li>
       </ol>
-      <div class="tip">Don't minimize the display window (it can sit behind other windows). If the capture is black, turn off "Use graphics acceleration when available" in Chrome settings → System. With a second monitor, double-click the display window to go fullscreen and the bars disappear (<kbd>Esc</kbd> to exit).</div>
-      <h3>Option B: control it inside OBS</h3>
-      <ol>
-        <li>Add a Browser source in OBS with this page's URL (1920×1080).</li>
-        <li>Set the wheel background to <b>Transparent</b>.</li>
-        <li>Right-click the source → Interact, and use the wheel in that window.</li>
-      </ol>
+      <div class="tip">Do not minimize the display window (it is fine if other windows cover it). If the screen is all black, turn off graphics acceleration in Chrome settings → "System". If you have a second monitor, double-click the display window to go fullscreen and the bar at the top disappears (<kbd>Esc</kbd> to exit).</div>
     </section>
     <section class="card">
       <h2>5. History</h2>
       <ul>
-        <li>Every spin is saved automatically. View it with "📜 History"; save it with "⬇ Export CSV".</li>
-        <li>History stays in your browser only. Nothing is sent to a server, and nobody else can see it.</li>
-        <li>Chrome and OBS keep separate data, so always use the same one. Clearing browser data deletes the history; export CSV for anything important.</li>
+        <li>Every wheel result is saved automatically. View it with "📜 Wheel history" and save it as a file with "⬇ Export CSV".</li>
+        <li>History is stored only in your browser. It is not uploaded, and others cannot see it.</li>
+        <li>Chrome and OBS keep their histories separately, so stick to one place while streaming. Clearing browser data also deletes the history, so export important results as CSV.</li>
       </ul>
     </section>
     <section class="card">
       <h2>6. Offline version</h2>
-      <p>Download the zip from "⬇ Download offline version" at the bottom of the selection screen, unzip it and open <code>index.html</code>. No internet needed. Edit <code>members.js</code> to change the member list.</p>
+      <p>Download the zip from "⬇ Download offline version" at the bottom of the member selection screen, unzip it, and open <code>index.html</code>. No internet connection is needed. You can edit the member list in <code>members.js</code>.</p>
     </section>
-    <p class="note">Unofficial fan-made tool, not affiliated with COVER Corporation. Please follow the hololive production derivative works guidelines. Free for anyone to use, including on monetized streams (no selling or commercial redistribution).</p>
+    <section class="card refs">
+      <h2>References</h2>
+        <ol>
+          <li>COVER. (2026). <i>hololive production talents</i> [Web page]. Retrieved November 30, 2026, from <a href="https://hololive.hololivepro.com/talents">https://hololive.hololivepro.com/talents</a><br><span class="use">Used for: Member list and groups</span></li>
+          <li>COVER. (2026, August 31). <i>二次創作ガイドライン / Derivative works guidelines</i>. <a href="https://hololivepro.com/terms/">https://hololivepro.com/terms/</a><br><span class="use">Used for: Basis for the terms of use and disclaimer</span></li>
+          <li>COVER. (2026). <i>hololive 7th fes. Ridin' on Dreams: PENLIGHT COLORS</i> [Image]. Retrieved November 30, 2026, from <a href="https://hololivesuperexpo.hololivepro.com/2026/fes/cast/">https://hololivesuperexpo.hololivepro.com/2026/fes/cast/</a><br><span class="use">Used for: Penlight colors shown when a member is selected</span></li>
+          <li>Official X accounts of each talent, as linked from each talent page of hololive production. (2026). <i>Display names and profile banners</i>. Retrieved November 30, 2026, from <a href="https://x.com/">https://x.com/</a><br><span class="use">Used for: Oshi marks; selection colors of the four アソビ★まわり隊！ members are based on their profile banners</span></li>
+          <li>ホロライブ非公式wiki. (n.d.). <i>AZKi</i>; <i>Nerissa Ravencroft</i>; <i>Takanashi Kiara</i>. Seesaa Wiki. Retrieved November 30, 2026, from <a href="https://seesaawiki.jp/hololivetv/">https://seesaawiki.jp/hololivetv/</a><br><span class="use">Used for: Oshi marks of AZKi, Nerissa and Kiara</span></li>
+          <li>OBS Project. (2026). <i>OBS Studio</i> (ja-JP, zh-TW, en-US locale files) [Computer software]. GitHub. <a href="https://github.com/obsproject/obs-studio">https://github.com/obsproject/obs-studio</a><br><span class="use">Used for: OBS menu and setting names on this page</span></li>
+        </ol>
+      <p class="note">Akai Haato and Inugami Korone did not appear in 7th fes., so their selection colors are close colors without a source.</p>
+    </section>
+    <p class="note">Unofficial fan-made tool, not affiliated with COVER. Please follow the hololive production derivative works guidelines when using it. Free for anyone to use, including on monetized streams (selling and commercial redistribution are prohibited).</p>
   </div>
 
-  <!-- ───────── 中文 ───────── -->
+  <!-- ───────── 中文（定稿） ───────── -->
   <div data-lang="zh">
     <section class="card">
       <h2>1. 基本操作</h2>
       <ol>
-        <li>點成員勾選參加者（分組旁的「全選」可整組勾）。成員以外的選項可在下方「自訂選項」加入。</li>
+        <li>點成員勾選參加者（分組旁的「全選」可整組勾）。成員以外的選項（例如來賓、關卡）在「自訂」分頁輸入，一行一個，可一次貼上多行。在哪個分頁按「▶ 去轉盤」，就只轉那個分頁勾選的項目。</li>
         <li>下方選 <b>🎯 抽人</b> 或 <b>👥 分隊</b>，按「▶ 去轉盤」。</li>
         <li>點轉盤或按 <kbd>Space</kbd> 轉。</li>
       </ol>
@@ -172,7 +188,7 @@
       <h2>2. 抽人</h2>
       <ul>
         <li><b>權重</b>：已勾選成員上的 −／＋ 調整抽中機率倍數（2＝機率兩倍）。</li>
-        <li><b>抽中後移除</b>：勾選時抽中的人下一輪起不再出現；取消則可重複抽中。</li>
+        <li><b>抽中後移除</b>：勾選時抽中的人下一次轉起不再出現；取消則可重複抽中。</li>
         <li>剩最後 2 人時，轉盤自動切成交錯的小格（機率不變）。</li>
         <li>「↺ 重置本輪」重來（紀錄保留）。</li>
       </ul>
@@ -188,21 +204,15 @@
     </section>
     <section class="card">
       <h2>4. 直播使用（OBS）</h2>
-      <h3>方法 A：在瀏覽器操作（建議）</h3>
+      <h3>在瀏覽器操作，OBS 顯示</h3>
       <ol>
         <li>用 Chrome 等瀏覽器開轉盤，按 <b>🪟 開啟顯示視窗</b>，會開出只有轉盤的綠幕視窗（雙擊可全螢幕）。</li>
-        <li>OBS 新增 <b>「視窗擷取」</b>，選這個視窗。擷取方式選「新版 (WGC)」，要音效就勾「擷取音訊（測試版）」。</li>
+        <li>OBS 新增 <b>「視窗擷取」</b>，選 <b>「轉盤（投影）」</b> 視窗，「視窗匹配優先度」選「視窗標題必須相符」（避免顯示視窗關掉時改抓到後台）。擷取方式選「新版 (WGC)」，要音效就勾「擷取音訊（測試版）」。</li>
         <li>對來源按右鍵 →「濾鏡」→ 在「特效濾鏡」加 <b>「色彩鍵」</b>。「關鍵顏色類型」選「自訂色彩」，「關鍵顏色」填 <code>#00FF00</code>，「相似性」從低（約 1～80）慢慢往上調，調到只有綠色消失為止。</li>
         <li>視窗上方的標題列和網址列也會被擷取，在同一個「特效濾鏡」再加 <b>「剪裁/填充」</b>，「上方」填 70 左右裁掉（調到上方那條消失為止）。</li>
         <li>之後在原本的頁面操作，顯示視窗會同步。</li>
       </ol>
       <div class="tip">顯示視窗不要最小化（被其他視窗蓋住沒關係）。畫面全黑時，到 Chrome 設定 →「系統」關閉圖形加速功能。有第二個螢幕的話，雙擊顯示視窗進入全螢幕，上方那條就會消失（<kbd>Esc</kbd> 退出）。</div>
-      <h3>方法 B：在 OBS 裡操作</h3>
-      <ol>
-        <li>OBS 新增「瀏覽器」來源，填這個頁面的網址（1920×1080）。</li>
-        <li>轉盤畫面的「背景」切成 <b>透明</b>。</li>
-        <li>對來源按右鍵 →「互動」，在開出的視窗裡操作。</li>
-      </ol>
     </section>
     <section class="card">
       <h2>5. 紀錄</h2>
@@ -216,7 +226,19 @@
       <h2>6. 單機版</h2>
       <p>選人畫面下方「⬇ 下載單機版」下載 zip，解壓後開 <code>index.html</code> 即可，不需網路。成員名單可在 <code>members.js</code> 修改。</p>
     </section>
-    <p class="note">非官方粉絲自製工具，與 COVER 株式會社無關，使用時請遵守 hololive production 二次創作規範。任何人皆可免費使用，包含收益化的直播（禁止販售或營利再散布）。</p>
+    <section class="card refs">
+      <h2>參考資料</h2>
+        <ol>
+          <li>COVER. (2026). <i>hololive production talents</i> [Web page]. Retrieved November 30, 2026, from <a href="https://hololive.hololivepro.com/talents">https://hololive.hololivepro.com/talents</a><br><span class="use">用途：成員名單與分組</span></li>
+          <li>COVER. (2026, August 31). <i>二次創作ガイドライン / Derivative works guidelines</i>. <a href="https://hololivepro.com/terms/">https://hololivepro.com/terms/</a><br><span class="use">用途：使用條件與免責聲明的依據</span></li>
+          <li>COVER. (2026). <i>hololive 7th fes. Ridin' on Dreams: PENLIGHT COLORS</i> [Image]. Retrieved November 30, 2026, from <a href="https://hololivesuperexpo.hololivepro.com/2026/fes/cast/">https://hololivesuperexpo.hololivepro.com/2026/fes/cast/</a><br><span class="use">用途：選取成員時的手燈色</span></li>
+          <li>Official X accounts of each talent, as linked from each talent page of hololive production. (2026). <i>Display names and profile banners</i>. Retrieved November 30, 2026, from <a href="https://x.com/">https://x.com/</a><br><span class="use">用途：推しマーク；アソビ★まわり隊！四位的選取色參考其帳號橫幅</span></li>
+          <li>ホロライブ非公式wiki. (n.d.). <i>AZKi</i>; <i>Nerissa Ravencroft</i>; <i>Takanashi Kiara</i>. Seesaa Wiki. Retrieved November 30, 2026, from <a href="https://seesaawiki.jp/hololivetv/">https://seesaawiki.jp/hololivetv/</a><br><span class="use">用途：AZKi、ネリッサ、キアラ 的推しマーク</span></li>
+          <li>OBS Project. (2026). <i>OBS Studio</i> (ja-JP, zh-TW, en-US locale files) [Computer software]. GitHub. <a href="https://github.com/obsproject/obs-studio">https://github.com/obsproject/obs-studio</a><br><span class="use">用途：本頁 OBS 選單與設定名稱</span></li>
+        </ol>
+      <p class="note">赤井はあと、戌神ころね未出演 7th fes.，選取色為相近顏色，無出處。</p>
+    </section>
+    <p class="note">非官方粉絲自製工具，與 COVER 無關，使用時請遵守 hololive production 二次創作規範。任何人皆可免費使用，包含收益化的直播（禁止販售或營利再散布）。</p>
   </div>
 </div>
 <script>

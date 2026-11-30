@@ -1,9 +1,9 @@
 // 轉盤 / ルーレット / Wheel — member list
 // 格式 Format：{ group: '分組名', en: 'English group name', members: [ ['日文名', 'English name', '推しマーク', '手燈色 penlight'], ... ] }
 // 名單依官網 Source: https://hololive.hololivepro.com/talents（2026-11-30）。可自行增刪，改完重新整理頁面即可。
-// 推しマーク：取自各成員官方 X 帳號的顯示名稱（2026-11-30）；AZKi、ネリッサ、キアラ參考ホロライブ非公式wiki。
+// 推しマーク：取自各成員官方 X 帳號的顯示名稱（2026-11-30）；AZKi、ネリッサ、キアラ參考ホロライブ非公式wiki（https://seesaawiki.jp/hololivetv/）。
 // Oshi marks: from each talent's official X display name (2026-11-30); AZKi, Nerissa and Kiara from the unofficial hololive wiki (seesaawiki).
-// 手燈色 Penlight color：hololive 7th fes. 官方 PENLIGHT COLORS（12 色名）；未出演者用相近的色名。
+// 手燈色 Penlight color：hololive 7th fes. 官方 PENLIGHT COLORS（https://hololivesuperexpo.hololivepro.com/2026/fes/cast/）；未出演者用相近的色名。完整參考資料見 help.html 頁尾。
 // 同一人出現在多組時勾選同步，轉盤上只出現一次。This is an unofficial fan-made tool.
 window.HOLO_MEMBERS = [
   { group: '0期生', en: 'Gen 0', members: [
