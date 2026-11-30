@@ -12,6 +12,12 @@ An unofficial, fan-made wheel for streams: select members, then draw or split th
 >
 > 本工具與 COVER 無關，使用時請遵守 hololive production 二次創作規範。
 
+> The code, data collection and verification, and the Japanese and English translations of this tool were produced with AI assistance and published after human review.
+>
+> 本ツールのプログラム、データの収集と検証、日本語・英語への翻訳は、AI の支援を受けて作成し、人による確認を経て公開しています。
+>
+> 本工具的程式、資料蒐集與查證，以及日文、英文翻譯，由 AI 協助完成，經人工確認後發布。
+
 - **Online / オンライン版 / 線上版**: <https://banner25387.github.io/holo-wheel/>
 - **How to use / 使い方 / 使用方法**: <https://banner25387.github.io/holo-wheel/help.html>
 - **Offline download / オフライン版 / 單機版**: <https://banner25387.github.io/holo-wheel/holo-wheel.zip>
