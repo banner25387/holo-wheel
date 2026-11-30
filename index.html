@@ -251,7 +251,7 @@
   const I18N = {
     zh: {
       title: '轉盤', titleControl: '轉盤（後台）', titleDisplay: '轉盤（投影）', search: '🔍 搜尋成員', allOn: '全選', allOff: '清空', openLog: '📜 轉盤紀錄', count: '已選 {n} 人',
-      customPh: '一行一個選項，可一次貼上多行', customAdd: '＋加入', customHint: 'Ctrl＋Enter 也可以加入', customDelAll: '刪除全部自訂選項', customDelConfirm: '確定刪除全部自訂選項？', tabMembers: '成員（{n}）', tabCustom: '自訂（{n}）', modeDraw: '🎯 抽人', modeTeam: '👥 分隊', removeMode: '抽中後移除',
+      customPh: '一行輸入一個選項（可一次貼上多行），輸入完按下方「＋加入」', customAdd: '＋加入', customHint: '按「＋加入」後，選項才會出現在下方（Ctrl＋Enter 也可以）', customEmpty: '還沒有自訂選項：在上方輸入後按「＋加入」。', customDelAll: '刪除全部自訂選項', customDelConfirm: '確定刪除全部自訂選項？', tabMembers: '成員（{n}）', tabCustom: '自訂（{n}）', modeDraw: '🎯 抽人', modeTeam: '👥 分隊', removeMode: '抽中後移除',
       goWheel: '▶ 去轉盤', needTwo: '至少選 2 個', weightTitle: '權重（抽中機率倍數）', delCustom: '刪除自訂選項', groupCustom: '自訂',
       teamSetup: '分隊設定', close: '✕ 關閉', people: '參加人數', teamsN: '隊數', codes: '代號', codesHint: '（也可以直接改下面的代號）',
       sizes: '每隊人數', even: '平均分配', sumLbl: '合計', persons: '{n} 人', short: '（還差 {n} 人）', over: '（多了 {n} 人）',
@@ -273,7 +273,7 @@
     },
     ja: {
       title: 'ルーレット', titleControl: 'ルーレット（操作用）', titleDisplay: 'ルーレット（表示用）', search: '🔍 メンバー検索', allOn: '全選択', allOff: 'クリア', openLog: '📜 ルーレット履歴', count: '{n} 人選択中',
-      customPh: '1 行に 1 項目。複数行をまとめて貼り付けることもできます', customAdd: '＋追加', customHint: 'Ctrl＋Enter でも追加できます', customDelAll: 'カスタム項目をすべて削除', customDelConfirm: 'カスタム項目をすべて削除しますか？', tabMembers: 'メンバー（{n}）', tabCustom: 'カスタム（{n}）', modeDraw: '🎯 抽選', modeTeam: '👥 チーム分け', removeMode: '当選後に除外',
+      customPh: '1 行に 1 項目を入力（複数行をまとめて貼り付けても OK）。入力したら下の「＋追加」を押してください', customAdd: '＋追加', customHint: '「＋追加」を押すと、項目が下に表示されます（Ctrl＋Enter でも可）', customEmpty: 'カスタム項目はまだありません。上に入力して「＋追加」を押してください。', customDelAll: 'カスタム項目をすべて削除', customDelConfirm: 'カスタム項目をすべて削除しますか？', tabMembers: 'メンバー（{n}）', tabCustom: 'カスタム（{n}）', modeDraw: '🎯 抽選', modeTeam: '👥 チーム分け', removeMode: '当選後に除外',
       goWheel: '▶ ルーレットへ', needTwo: '2 つ以上選んでください', weightTitle: '重み（当選確率の倍率）', delCustom: 'カスタム項目を削除', groupCustom: 'カスタム',
       teamSetup: 'チーム分け設定', close: '✕ 閉じる', people: '参加人数', teamsN: 'チーム数', codes: 'チーム記号', codesHint: '（下のチーム記号を直接変更することもできます）',
       sizes: '各チームの人数', even: '均等に配分', sumLbl: '合計', persons: '{n} 人', short: '（あと {n} 人足りません）', over: '（{n} 人多いです）',
@@ -295,7 +295,7 @@
     },
     en: {
       title: 'Wheel', titleControl: 'Wheel (control)', titleDisplay: 'Wheel (display)', search: '🔍 Search members', allOn: 'Select all', allOff: 'Clear', openLog: '📜 Wheel history', count: '{n} selected',
-      customPh: 'One option per line; you can paste multiple lines at once', customAdd: '+ Add', customHint: 'You can also add with Ctrl+Enter', customDelAll: 'Delete all custom options', customDelConfirm: 'Delete all custom options?', tabMembers: 'Members ({n})', tabCustom: 'Custom ({n})', modeDraw: '🎯 Draw', modeTeam: '👥 Teams', removeMode: 'Remove after drawn',
+      customPh: 'Enter one option per line (you can paste multiple lines), then press "+ Add" below', customAdd: '+ Add', customHint: 'Options appear below only after you press "+ Add" (or Ctrl+Enter)', customEmpty: 'No custom options yet. Type above and press "+ Add".', customDelAll: 'Delete all custom options', customDelConfirm: 'Delete all custom options?', tabMembers: 'Members ({n})', tabCustom: 'Custom ({n})', modeDraw: '🎯 Draw', modeTeam: '👥 Teams', removeMode: 'Remove after drawn',
       goWheel: '▶ Go to wheel', needTwo: 'Select at least 2', weightTitle: 'Weight (odds multiplier)', delCustom: 'Delete custom option', groupCustom: 'Custom',
       teamSetup: 'Team setup', close: '✕ Close', people: 'Participants', teamsN: 'Number of teams', codes: 'Team labels', codesHint: '(You can also edit the labels below directly)',
       sizes: 'Team size', even: 'Split evenly', sumLbl: 'Total', persons: '{n} people', short: ' ({n} short)', over: ' ({n} too many)',
@@ -393,6 +393,7 @@
     $('#tabCustom').textContent = t('tabCustom', { n: tabIds('custom').length });
     const cl = $('#customList'); cl.textContent = '';
     allItems().filter(m => m.group === '__custom').filter(m => !q || m.name.toLowerCase().includes(q)).forEach(m => cl.append(makeChip(m)));
+    if (!state.custom.length) { const e = document.createElement('span'); e.className = 'hintText'; e.textContent = t('customEmpty'); cl.append(e); }
     MEMBERS.forEach(m => { if (!groups.has(m.group)) groups.set(m.group, { label: m.group === '__custom' ? t('groupCustom') : (LANG === 'en' ? m.groupEn : m.group), list: [] }); groups.get(m.group).list.push(m); });
     groups.forEach(({ label, list }, gkey) => {
       const shown = q ? list.filter(m => m.name.toLowerCase().includes(q) || (m.en || '').toLowerCase().includes(q)) : list;
