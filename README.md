@@ -112,3 +112,5 @@ You can add or remove members in `members.js`. Oshi marks are taken from each me
    Used for: OBS menu and setting names on this page / 用途：このページの OBS メニュー名と設定名 / 用途：本頁 OBS 選單與設定名稱
 
 Akai Haato and Inugami Korone did not appear in 7th fes., so their selection colors are close colors without a source. / 赤井はあと、戌神ころねは 7th fes. に出演していないため、選択色は近い色を使っており、出典はありません。 / 赤井はあと、戌神ころね未出演 7th fes.，選取色為相近顏色，無出處。
+
+The official pages of the three holoAN talents do not link to personal X accounts, so no oshi marks are shown. They also did not appear in 7th fes., so all three use sky blue as their selection color, without a source. / holoAN の 3 人は、公式サイトのページに個人の X アカウントへのリンクがないため、推しマークは載せていません。7th fes. にも出演していないため、選択色は 3 人ともスカイブルーにしており、出典はありません。 / holoAN 三位的官網頁面沒有連到個人 X，所以不放推しマーク；她們也沒有出演 7th fes.，選取色統一用天空藍，沒有出處。

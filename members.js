@@ -76,4 +76,8 @@ window.HOLO_MEMBERS = [
     ['熱千めら', 'Achichi Mela', '🧯', 'LIGHT BLUE'], ['宙科そぴあ', 'Sorashina Sopia', '📡', 'BLUE'],
     ['鈴鳴つづり', 'Suzuna Tsuzuri', '🐐💌', 'RED'], ['百灯キョーコ', 'Hyakuto Kyoko', '👮📢', 'ORANGE'],
   ]},
+  // holoAN：官網個人頁未連個人 X，不放推しマーク；不在 7th fes. 手燈色表，選取色統一用天空藍
+  { group: 'holoAN', en: 'holoAN', members: [
+    ['井月みちる', 'Izuki Michiru', '', '#87CEEB'], ['花園さやか', 'Hanazono Sayaka', '', '#87CEEB'], ['風白ゆき', 'Kazeshiro Yuki', '', '#87CEEB'],
+  ]},
 ];

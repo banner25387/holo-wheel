@@ -432,7 +432,7 @@
     if (on) { c.style.background = hl; c.style.borderColor = hl; c.style.color = textColor(hl); }
     const dot = document.createElement('span');
     if (m.mark) { dot.className = 'mark'; dot.textContent = m.mark; }
-    else { dot.className = 'dot'; dot.style.background = on ? textColor(m.color) : m.color; }
+    else { dot.className = 'dot'; dot.style.background = on ? textColor(hl) : hl; }   // 沒推しマーク：圓點用選取色（無手燈色則用格子色）
     const name = document.createElement('span'); name.textContent = dn(m);
     c.append(dot, name);
     const w = document.createElement('span'); w.className = 'w'; w.title = t('weightTitle');
